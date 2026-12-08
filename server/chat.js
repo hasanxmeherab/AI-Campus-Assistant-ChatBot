@@ -18,6 +18,8 @@ const filler = new Set(['about', 'current', 'give', 'information', 'know', 'list
 const feeTerms = new Set(['amount', 'bdt', 'cost', 'fee', 'pay', 'per', 'price', 'semester', 'total', 'tuition'])
 const tuitionHeader = 'Program | Semester BDT | Total BDT'
 const intentRules = [
+  [/\bavg\b/g, 'average'],
+  [/\bsem\b/g, 'semester'],
   [/\b(?:library opening|library closing|library schedule)\b/g, 'library hours'],
   [/\b(?:when (?:does|is) (?:the )?library (?:open|close)|what time (?:does|is) (?:the )?library (?:open|close))\b/g, 'library hours'],
   [/\b(?:combine|stack|multiple|more than one|at the same time)\b/g, 'overlap'],
@@ -162,11 +164,23 @@ export async function answerQuestion(database, question, history = []) {
     }
   }
 
-  const query = normalizeQuestion(searchQuestion)
+  let query = normalizeQuestion(searchQuestion)
   if (needsAdmissionProgram(query)) return { answer: askAdmissionProgram, sources: [] }
-  const keywordQuery = query.join(' ')
+  let keywordQuery = query.join(' ')
   passages ??= await listPassages(database)
   if (!passages.length) return { answer: notice ? replyUnavailable : noEvidence, sources: [] }
+
+  const genericTuitionFollowUp = findProgramTuition(passages, query)
+  if (genericTuitionFollowUp?.answer === 'Which program would you like the fees for?' &&
+      history.at(-1)?.role === 'assistant' && history.at(-2)?.role === 'user') {
+    const previousQuery = normalizeQuestion(history.at(-2).content)
+    const previousTuition = findProgramTuition(passages, previousQuery)
+    if (previousTuition?.passages.length === 1) {
+      searchQuestion = `${searchQuestion} ${previousTuition.passages[0].tuition.program}`
+      query = normalizeQuestion(searchQuestion)
+      keywordQuery = query.join(' ')
+    }
+  }
 
   const detailedTuition = findProgramTuition(passages, query)
   const tuitionAnswer = detailedTuition

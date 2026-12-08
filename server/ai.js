@@ -3,7 +3,7 @@ import { maxAnswerLength, maxQuestionLength } from '../chat-limits.js'
 import { geminiApiKey, openAiApiKey } from './config.js'
 import { gemini } from './gemini.js'
 import { openAi } from './openai.js'
-import { rankKeywordPassages } from './search.js'
+import { rankKeywordPassages, terms } from './search.js'
 
 export const aiProvider = geminiApiKey ? gemini : openAiApiKey ? openAi : null
 
@@ -126,13 +126,35 @@ async function retrieve(passages, question, keywordQuery, signal) {
     corpusVectors(texts),
     aiProvider.embed([question], signal, { query: true }),
   ])
-  const semantic = passages
+  const semanticScores = passages
     .map((passage, index) => ({ passage, score: dotProduct(queryVector, vectors[index]) }))
     .sort((a, b) => b.score - a.score)
-    .slice(0, 6)
-    .map(({ passage }) => passage)
-  const keywords = rankKeywordPassages(passages, keywordQuery, 4)
-  return [...new Set([...keywords, ...semantic])]
+  const semantic = semanticScores.slice(0, 8).map(({ passage }) => passage)
+  const keywords = rankKeywordPassages(passages, keywordQuery, 8)
+
+  // Reciprocal-rank fusion combines both retrieval methods without comparing
+  // their differently scaled scores directly.
+  const fused = new Map()
+  for (const [rank, passage] of semantic.entries()) {
+    fused.set(passage, (fused.get(passage) ?? 0) + 1 / (60 + rank + 1))
+  }
+  for (const [rank, passage] of keywords.entries()) {
+    fused.set(passage, (fused.get(passage) ?? 0) + 1 / (60 + rank + 1))
+  }
+  const candidates = [...fused.entries()]
+    .sort((left, right) => right[1] - left[1])
+    .slice(0, 8)
+    .map(([passage]) => passage)
+
+  const queryTerms = [...new Set(terms(keywordQuery))]
+  const bestCoverage = Math.max(0, ...candidates.map((passage) => {
+    if (!queryTerms.length) return 0
+    const passageTerms = new Set(terms(`${passage.section} ${passage.text}`))
+    return queryTerms.filter((term) => passageTerms.has(term)).length / queryTerms.length
+  }))
+  const bestSemanticScore = semanticScores[0]?.score ?? -1
+  const sufficientMatch = bestCoverage >= 0.5 || bestSemanticScore >= 0.3
+  return sufficientMatch ? candidates : []
 }
 
 function normalizeWhitespace(text) {

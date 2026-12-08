@@ -4,22 +4,26 @@ const embeddingModel = 'models/gemini-embedding-2'
 const embeddingSize = 768
 
 async function request(method, body, signal) {
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/${method}`, {
-    method: 'POST',
-    headers: {
-      'x-goog-api-key': geminiApiKey,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(body),
-    signal,
-  })
+  let response
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    response = await fetch(`https://generativelanguage.googleapis.com/v1beta/${method}`, {
+      method: 'POST',
+      headers: {
+        'x-goog-api-key': geminiApiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+      signal,
+    })
 
-  if (!response.ok) {
-    const error = new Error('Gemini rejected the request.')
-    error.status = response.status
-    throw error
+    if (response.ok) return response.json()
+    if (response.status !== 503 || attempt > 0 || signal?.aborted) break
+    await new Promise((resolve) => setTimeout(resolve, 750))
   }
-  return response.json()
+
+  const error = new Error('Gemini rejected the request.')
+  error.status = response.status
+  throw error
 }
 
 async function embed(inputs, signal, { query = false } = {}) {

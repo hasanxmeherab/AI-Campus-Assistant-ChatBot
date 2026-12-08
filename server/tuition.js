@@ -69,7 +69,7 @@ export function tuitionPassages(data) {
   })
 }
 
-const feeQueryTerms = new Set(terms('tuition fee fees cost costs costing charge charges price pricing pay payment payable admission entry semester average total full breakdown detail details all complete other credit credits hour hours duration year years long bdt taka money local undergraduate department program course need much study upfront itemize itemized registration exam lab laboratory library overall'))
+const feeQueryTerms = new Set(terms('tuition fee fees cost costs costing charge charges price pricing pay payment payable admission entry per semester average total full breakdown detail details all complete other credit credits hour hours duration year years long bdt taka money local undergraduate department program course need much study upfront itemize itemized registration exam lab laboratory library overall'))
 const feeIntentTerms = new Set(terms('tuition fee cost charge price pay payment semester total breakdown credits duration taka bdt upfront'))
 const degreePrefixes = new Set(['bba', 'bsc', 'ba', 'bss'])
 
@@ -115,9 +115,12 @@ export function findProgramTuition(passages, query) {
   ].filter(Boolean)
   const asksItemized = query.some((term) => ['lab', 'laboratory', 'library', 'registration', 'exam', 'itemize', 'itemized'].includes(term))
   const breakdown = query.some((term) => ['breakdown', 'full', 'all', 'detail', 'complete'].includes(term))
-  const shownFields = new Set(breakdown || (!fields.length && !asksItemized)
+  const asksForOneFee = query.some((term) => ['semester', 'total', 'admission', 'upfront', 'entry', 'other', 'credit', 'duration', 'year', 'long'].includes(term))
+  const broadFeeRequest = query.some((term) => ['fee', 'tuition', 'cost', 'price', 'charge', 'payment', 'pay'].includes(term)) && !asksForOneFee
+  const shownFields = new Set(breakdown || broadFeeRequest || (!fields.length && !asksItemized)
     ? [...Object.keys(feeFields), ...fields]
     : fields)
+  shownFields.add('average_semester_fee')
   const lines = [...shownFields].map((field) => `${fieldLabels[field]}: ${formatValue(field, tuition[field])}`)
   if (asksItemized) lines.push('Individual lab, library, registration, and exam fees are unavailable.')
   if (shownFields.size > 1 && (shownFields.has('admission_payment') || shownFields.has('average_semester_fee'))) {
