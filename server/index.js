@@ -1,17 +1,75 @@
 import { createServer } from 'node:http'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
 import { maxAnswerLength, maxHistoryCharacters, maxHistoryMessages, maxQuestionLength } from '../chat-limits.js'
 import { answerQuestion } from './chat.js'
+import { createAdminRouter, recordUnansweredQuestion } from './admin.js'
 import { port } from './config.js'
 import { database, mongo } from './database.js'
 import { searchPassages } from './search.js'
 
 const clientDirectory = fileURLToPath(new URL('../client/dist/', import.meta.url))
+const knowledgeBaseMetadata = JSON.parse(readFileSync(new URL('../info/diu_knowledge_base.json', import.meta.url), 'utf8')).metadata
 const app = express()
 const invalidChatMessage = `Enter a message of up to ${maxQuestionLength} characters and valid chat history.`
 
 app.disable('x-powered-by')
+
+function sanitizeText(value) {
+  return value.normalize('NFC').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim()
+}
+
+app.use((_request, response, next) => {
+  response.set('X-Content-Type-Options', 'nosniff')
+  response.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+  response.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'")
+  next()
+})
+
+app.use('/api', (request, response, next) => {
+  const origin = request.get('Origin')
+  if (!origin) return next()
+  let parsed
+  try { parsed = new URL(origin) } catch { return response.status(403).json({ error: 'Cross-origin API requests are not allowed.' }) }
+  const sameOrigin = parsed.host === request.get('host') && parsed.protocol === `${request.protocol}:`
+  const viteOrigin = ['http://127.0.0.1:5173', 'http://localhost:5173'].includes(origin)
+  if (!sameOrigin && !viteOrigin) return response.status(403).json({ error: 'Cross-origin API requests are not allowed.' })
+  next()
+})
+
+function createRateLimiter({ limit, windowMs }) {
+  const clients = new Map()
+  setInterval(() => {
+    const now = Date.now()
+    for (const [ip, state] of clients) {
+      if (state.resetAt <= now) clients.delete(ip)
+    }
+  }, windowMs).unref()
+
+  return (request, response, next) => {
+    const now = Date.now()
+    const ip = request.ip || request.socket.remoteAddress || 'unknown'
+    let state = clients.get(ip)
+    if (!state || state.resetAt <= now) {
+      state = { count: 0, resetAt: now + windowMs }
+      clients.set(ip, state)
+    }
+
+    state.count += 1
+    response.set('RateLimit-Limit', String(limit))
+    response.set('RateLimit-Remaining', String(Math.max(0, limit - state.count)))
+    response.set('RateLimit-Reset', String(Math.ceil(state.resetAt / 1000)))
+
+    if (state.count > limit) {
+      response.set('Retry-After', String(Math.max(1, Math.ceil((state.resetAt - now) / 1000))))
+      return response.status(429).json({ error: 'Too many messages. Please wait a little before trying again.' })
+    }
+    next()
+  }
+}
+
+const chatRateLimit = createRateLimiter({ limit: 30, windowMs: 15 * 60 * 1000 })
 
 app.get('/api/health', async (_request, response) => {
   response.set('Cache-Control', 'no-store')
@@ -37,9 +95,13 @@ app.get('/api/search', async (request, response) => {
   }
 })
 
-app.post('/api/chat', express.json({ limit: '320kb' }), async (request, response) => {
-  const question = typeof request.body?.question === 'string' ? request.body.question.trim() : ''
-  const history = request.body?.history === undefined ? [] : request.body.history
+app.post('/api/chat', chatRateLimit, express.json({ limit: '320kb' }), async (request, response) => {
+  const question = typeof request.body?.question === 'string' ? sanitizeText(request.body.question) : ''
+  const rawHistory = request.body?.history === undefined ? [] : request.body.history
+  const history = Array.isArray(rawHistory) ? rawHistory.map((message) => ({
+    ...message,
+    content: typeof message?.content === 'string' ? sanitizeText(message.content) : message?.content,
+  })) : rawHistory
   if (!question || question.length > maxQuestionLength || !Array.isArray(history) ||
       history.length > maxHistoryMessages || !history.every((message) =>
         (message?.role === 'user' || message?.role === 'assistant') &&
@@ -51,11 +113,20 @@ app.post('/api/chat', express.json({ limit: '320kb' }), async (request, response
 
   try {
     response.set('Cache-Control', 'no-store')
-    response.json(await answerQuestion(database, question, history.map(({ role, content }) => ({ role, content }))))
+    const result = await answerQuestion(database, question, history.map(({ role, content }) => ({ role, content })))
+    if (result.unanswered) {
+      try { await recordUnansweredQuestion(database, question) } catch { console.warn('Could not record an unanswered question.') }
+    }
+    result.answer = sanitizeText(result.answer)
+    result.lastUpdated = knowledgeBaseMetadata.extracted_on
+    result.disclaimer = 'Please confirm with the official admission office. The imported fee schedule has no verified update date; fee and deadline information may be incomplete or out of date.'
+    response.json(result)
   } catch {
     response.status(503).json({ error: 'The Campus Assistant is temporarily unavailable. Please try again.' })
   }
 })
+
+app.use('/api/admin', express.json({ limit: '16kb' }), createAdminRouter(database))
 
 app.get('/api/sources/diu-knowledge-base', (_request, response) => {
   response.sendFile(fileURLToPath(new URL('../info/diu_knowledge_base.pdf', import.meta.url)))

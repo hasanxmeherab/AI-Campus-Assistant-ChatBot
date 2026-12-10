@@ -23,3 +23,6 @@ export const openAiApiKey = env.OPENAI_API_KEY?.trim()
 export const openAiModel = env.OPENAI_MODEL?.trim() || 'gpt-4.1-mini'
 export const geminiApiKey = env.GEMINI_API_KEY?.trim()
 export const geminiModel = env.GEMINI_MODEL?.trim() || 'gemini-3.1-flash-lite'
+export const groqApiKey = env.GROQ_API_KEY?.trim()
+export const groqModel = env.GROQ_MODEL?.trim() || 'openai/gpt-oss-20b'
+export const adminPassword = env.ADMIN_PASSWORD?.trim()

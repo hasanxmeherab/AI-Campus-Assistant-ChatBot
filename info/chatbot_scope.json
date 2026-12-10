@@ -1,0 +1,63 @@
+{
+  "scope_version": 1,
+  "last_reviewed": "2026-12-08",
+  "university": "Daffodil International University",
+  "topics": {
+    "faculties_and_departments": {
+      "status": "partial",
+      "coverage": "31 department directory listings; faculty groupings are available, but the directory is not represented as a complete official catalogue."
+    },
+    "programs_and_degrees": {
+      "status": "partial",
+      "coverage": "34 undergraduate entries in a partial list. Postgraduate program coverage is not established by the current program list."
+    },
+    "faculty_members": {
+      "status": "not_available",
+      "coverage": "No structured faculty-member directory with names, designations, departments, and contacts is currently available."
+    },
+    "public_tuition_and_fees": {
+      "status": "partial_unverified",
+      "coverage": "34 undergraduate fee entries. Eight entries have only a total; the claimed Spring 2027 session and figures are not confirmed. Individual lab, library, registration, and exam fees are not itemized."
+    },
+    "scholarships_and_waivers": {
+      "status": "partial",
+      "coverage": "100 records plus general policy notes; some records are historical, conflicting, or not verified for a current intake."
+    },
+    "admission_dates_and_exam_schedule": {
+      "status": "partial_unconfirmed",
+      "coverage": "Some indexed date information exists, but no current admission cycle is confirmed. Treat deadlines and exam dates as needing official confirmation."
+    },
+    "admission_requirements": {
+      "status": "partial",
+      "coverage": "18 program requirement records and 19 explicitly unverified program records; international criteria and the current admission cycle are not confirmed."
+    },
+    "admission_process_and_documents": {
+      "status": "partial",
+      "coverage": "An online application portal and separate online/in-person document checklists are available; a complete verified step-by-step process is not."
+    },
+    "campus_services_and_contacts": {
+      "status": "partial",
+      "coverage": "12 service entries and four office contacts; coverage is not a complete campus directory."
+    },
+    "academic_calendar_routines_and_results": {
+      "status": "not_available",
+      "coverage": "No structured current calendar, class routine, or results dataset is available."
+    },
+    "hostel_transport_and_facilities": {
+      "status": "partial",
+      "coverage": "Some public service listings exist, but availability, schedules, and detailed facility information may be incomplete."
+    }
+  },
+  "out_of_scope": [
+    "Personal student records, transcripts, grades, or private GPA records",
+    "Application status, enrollment records, account balances, receipts, or individual payment transactions",
+    "Taking payments, changing student records, or making official admission/eligibility decisions"
+  ],
+  "answering_rules": [
+    "Use imported DIU passages as the only authority for DIU-specific facts; never fill gaps from model memory.",
+    "Do not guess or imply completeness when a dataset is partial, unverified, historical, or intake-specific.",
+    "When evidence is missing, say so plainly and direct the student to the relevant official DIU office.",
+    "Public tuition schedules and published admission requirements are in scope; private student account information is not.",
+    "Do not ask users to share passwords, payment credentials, or unnecessary sensitive personal information."
+  ]
+}

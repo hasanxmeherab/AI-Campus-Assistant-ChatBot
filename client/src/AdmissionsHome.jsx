@@ -217,6 +217,7 @@ export default function AdmissionsHome() {
             <a className={navLink} href={links.university}>Official DIU website</a>
             <a className={navLink} href={links.admissions}>Admissions information</a>
             <a className={navLink} href={links.apply}>Applicant portal</a>
+            <a className={navLink} href="#admin">Admin</a>
           </nav>
         </div>
       </footer>

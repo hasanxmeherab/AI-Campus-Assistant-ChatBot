@@ -58,6 +58,12 @@ After importing the knowledge base, open [the campus assistant](http://127.0.0.1
 
 `POST /api/chat` accepts a `question` string of up to 4,000 characters and optional `history` ordered oldest first. Each history entry has a `role` of `user` or `assistant` and a `content` string. The tab keeps the transcript until reload or **New chat**. It sends up to 60 recent messages and 48,000 characters of history with each request.
 
+The chat endpoint is limited to 30 requests per client IP every 15 minutes. When the limit is reached, the API returns HTTP 429 with a `Retry-After` header.
+
+## Assistant scope and content coverage
+
+See [`info/chatbot_scope.json`](./info/chatbot_scope.json) for the maintained topic coverage, limitations, out-of-scope requests, and answering rules. The current data is partial: faculty-member details and current academic calendars, class routines, and results are not available. Fee figures and admission dates may be unverified or intake-specific. The assistant must identify those limits instead of filling gaps. Public fee schedules are in scope; personal student records and individual payment transactions are not.
+
 ## Enable AI answers
 
 ### Google Gemini
@@ -70,8 +76,20 @@ Gemini uses `gemini-3.1-flash-lite` for answers and `gemini-embedding-2` for doc
 
 ### OpenAI
 
-If `GEMINI_API_KEY` is empty, the server uses `OPENAI_API_KEY` when it is set. Create one in the [OpenAI Platform](https://platform.openai.com/api-keys) and add it to your server environment. The default model is `gpt-4.1-mini`. Set `OPENAI_MODEL` to use a different model that supports Structured Outputs in the Responses API. OpenAI API usage is billed to the configured project.
+If Gemini or Groq is unavailable or not configured, the server can use `OPENAI_API_KEY`. Create one in the [OpenAI Platform](https://platform.openai.com/api-keys) and add it to your server environment. The default model is `gpt-4.1-mini`. Set `OPENAI_MODEL` to use a different model that supports Structured Outputs in the Responses API. OpenAI API usage is billed to the configured project.
 
-The configured provider receives the current question and recent conversation. For DIU questions it also receives DIU document text. The server reuses document embeddings until the indexed text changes or Express restarts, and checks the model's quotes and numeric values against the retrieved passages. Keep personal information out of demo questions, as Google may use free-tier inputs and outputs to improve its products. [Gemini API terms](https://aistudio.google.com/docs/terms)
+### GroqCloud fallback
 
-If no AI key is configured or the configured provider fails or reaches its quota, the assistant uses local document search and labels the fallback. The server logs the provider and error category.
+Create a key in [GroqCloud](https://console.groq.com/keys) and set `GROQ_API_KEY` in the root `.env` or `server/.env`. With all keys configured, provider priority is Gemini, then Groq, then OpenAI. Groq is used automatically when Gemini cannot answer. Its default model is `openai/gpt-oss-20b`, which supports Groq strict JSON Schema output; set `GROQ_MODEL` to choose another compatible model. Groq is used for generation, while embeddings use Gemini or OpenAI when available. If no embedding provider works, the assistant uses keyword retrieval with the configured generation providers.
+
+The selected provider receives the current question and recent conversation. For DIU questions it also receives DIU document text. The server reuses document embeddings until the indexed text changes or Express restarts, and checks the model's quotes and numeric values against the retrieved passages. Keep personal information out of demo questions, as provider data terms vary. [Gemini API terms](https://aistudio.google.com/docs/terms)
+
+If no AI key is configured or all configured providers fail or reach their quota, the assistant uses local document search and labels the fallback. The server logs the provider and error category.
+
+## Admin panel
+
+Set a strong `ADMIN_PASSWORD` in the root `.env` or `server/.env`, then restart the API. Open `/#admin` on the frontend or choose **Admin** in the footer and sign in. Admin access is disabled when this setting is empty. Sessions use an HTTP-only, same-site cookie and expire after eight hours; restarting the API signs admins out.
+
+The panel can add, edit, and delete indexed knowledge entries for faculty, departments, fees, deadlines, and requirements. Changes to imported entries are stored in MongoDB and can be replaced if you re-run the matching import command from its JSON source. New admin entries are stored separately and included in document search.
+
+The panel stores unanswered question text (with common email, phone, and long-number patterns removed), but does not store full chat transcripts, account identities, or IP addresses. Admins can review, delete, or export this list as CSV. If configured AI providers are unavailable but local search answers the question, it is not added to the unanswered list.

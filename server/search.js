@@ -13,13 +13,16 @@ export function terms(text) {
 }
 
 export async function listPassages(database) {
-  const documents = await database.collection('knowledgeSources')
+  const [documents, custom] = await Promise.all([
+    database.collection('knowledgeSources')
     .find({}, { projection: { filename: 1, passages: 1 }, maxTimeMS: 2000, sort: { _id: 1 } })
-    .toArray()
+      .toArray(),
+    database.collection('adminKnowledge').find({}, { projection: { section: 1, text: 1 } }).toArray(),
+  ])
 
   const passages = documents.flatMap(({ filename, passages }) =>
     passages.map((passage) => ({ filename, ...passage })),
-  )
+  ).concat(custom.map(({ section, text }) => ({ filename: 'admin-entry', section, text })))
   if (!passages.some(({ tuition }) => tuition)) return passages
   return passages.filter(({ filename, text, legacyTuition }) =>
     !legacyTuition && (filename !== 'diu_knowledge_base.pdf' || !text.startsWith('Program | Semester BDT | Total BDT\n')),

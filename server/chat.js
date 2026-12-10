@@ -1,10 +1,9 @@
 import { askAdmissionProgram, findAdmissionAnswer, needsAdmissionProgram } from './admissions.js'
-import { aiProvider, continueConversation, generateAnswer } from './ai.js'
+import { aiProviders, continueConversation, generateAnswer } from './ai.js'
 import { listPassages, rankKeywordPassages, terms } from './search.js'
 import { findProgramTuition } from './tuition.js'
 
 const seedFilename = 'diu_knowledge_base.pdf'
-const noEvidence = 'I’m not sure about that one. Can you tell me a little more about what you’re looking for?'
 const replyUnavailable = 'I’m having trouble replying right now. Could you try again in a bit?'
 const smallTalk = [
   [/^(?:hi+|hey+|hello+)(?: there)?$/i, 'Hey! What’s on your mind?'],
@@ -127,10 +126,29 @@ function admissionReply({ answer, passages }, notice) {
   return { answer, sources: passages.map((passage) => citePassage(passage)), notice }
 }
 
+function noEvidenceReply(passages) {
+  const contact = passages.find(({ section, text }) =>
+    /admission office/i.test(section) && /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(text),
+  )
+  const email = contact?.text.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i)?.[0]
+  return {
+    answer: `I don’t have verified information to answer that. Please confirm with DIU Admissions${email ? ` at ${email}` : ''}.`,
+    sources: contact ? [citePassage(contact)] : [],
+    unanswered: true,
+  }
+}
+
 export async function answerQuestion(database, question, history = []) {
   const casualMessage = question.trim().replaceAll("'", '’').replace(/\s+/g, ' ').replace(/[.!?,]+$/, '').trimEnd()
   const casualReply = smallTalk.find(([pattern]) => pattern.test(casualMessage))?.[1]
   if (casualReply) return { answer: casualReply, sources: [] }
+
+  if (/\bmy\s+(?:grades?|gpa|transcript|application status|payment status|account balance|receipt|student record|enrollment record)\b/i.test(question)) {
+    return {
+      answer: 'I can’t access personal student or payment records. Please use DIU’s official student portal or contact the relevant office. Don’t share passwords or payment details here.',
+      sources: [],
+    }
+  }
 
   const originalQuery = normalizeQuestion(question)
   if (needsAdmissionProgram(originalQuery)) return { answer: askAdmissionProgram, sources: [] }
@@ -146,15 +164,13 @@ export async function answerQuestion(database, question, history = []) {
 
   const signal = AbortSignal.timeout(35000)
   let searchQuestion = question
-  let notice = aiProvider ? undefined : 'AI replies are currently disabled.'
+  let notice = aiProviders.length ? undefined : 'AI replies are currently disabled.'
 
-  function useFallback(error) {
-    const reason = Number.isInteger(error.status) ? `HTTP ${error.status}` : error.name
-    console.warn(`${aiProvider.name} answer unavailable (${reason}). Using document search.`)
+  function useFallback() {
     notice = 'AI replies are temporarily unavailable.'
   }
 
-  if (aiProvider) {
+  if (aiProviders.length) {
     try {
       const turn = await continueConversation(question, history, signal)
       if (turn.kind === 'general') return { answer: turn.answer, sources: [] }
@@ -168,7 +184,9 @@ export async function answerQuestion(database, question, history = []) {
   if (needsAdmissionProgram(query)) return { answer: askAdmissionProgram, sources: [] }
   let keywordQuery = query.join(' ')
   passages ??= await listPassages(database)
-  if (!passages.length) return { answer: notice ? replyUnavailable : noEvidence, sources: [] }
+  if (!passages.length) return notice
+    ? { answer: replyUnavailable, sources: [] }
+    : { answer: 'I don’t have verified information to answer that. Please confirm with DIU Admissions.', sources: [], unanswered: true }
 
   const genericTuitionFollowUp = findProgramTuition(passages, query)
   if (genericTuitionFollowUp?.answer === 'Which program would you like the fees for?' &&
@@ -188,7 +206,7 @@ export async function answerQuestion(database, question, history = []) {
     : findTuitionAnswer(passages, query)
   if (tuitionAnswer && !history.length && !notice) return tuitionAnswer
 
-  if (aiProvider && !notice) {
+  if (aiProviders.length && !notice) {
     try {
       const result = await generateAnswer(passages, { question, searchQuestion, keywordQuery, history, signal })
       if (result.answer) {
@@ -212,5 +230,5 @@ export async function answerQuestion(database, question, history = []) {
     if (answer) return { answer, sources: [citePassage(passage)], notice }
   }
 
-  return { answer: notice ? replyUnavailable : noEvidence, sources: [] }
+  return notice ? { answer: replyUnavailable, sources: [] } : noEvidenceReply(passages)
 }
