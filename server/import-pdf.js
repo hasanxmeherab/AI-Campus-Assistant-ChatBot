@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { database, mongo } from './database.js'
 import { readPdfPassages } from './pdf.js'
 
-const path = process.argv[2] || fileURLToPath(new URL('../info/diu_knowledge_base.pdf', import.meta.url))
+const path = process.argv[2] || fileURLToPath(new URL('./info/diu_knowledge_base.pdf', import.meta.url))
 const filename = basename(path)
 
 try {

@@ -34,7 +34,7 @@ To serve a production build through Express, run `npm run build` in `client` whi
 
 ## Import the DIU knowledge base
 
-Run `npm run import:diu_knowledge_base.json` from the project root or the `server` folder to load `info/diu_knowledge_base.json` and `info/diucontactinfo.json` into MongoDB. This adds campus information, an undergraduate program list, waiver notes, services, and current contact details. Re-running the command replaces both imports.
+Run `npm run import:diu_knowledge_base.json` from the project root or the `server` folder to load `server/info/diu_knowledge_base.json` and `server/info/diucontactinfo.json` into MongoDB. This adds campus information, an undergraduate program list, waiver notes, services, and current contact details. Re-running the command replaces both imports.
 
 To import a text-based PDF, run `npm run import:pdf -- "path/to/document.pdf"`. PDF imports retain source page numbers and any URLs in the excerpts.
 
@@ -42,15 +42,15 @@ With the API running, try the [library search example](http://127.0.0.1:5173/api
 
 ## Import program fees
 
-Run `npm run import:tuition` from the project root or the `server` folder to import `info/DIU_tuition_fees.json` into the same MongoDB search collection. Re-running the command updates the fee dataset after validation. The assistant uses these entries in place of the bundled PDF's sample fee table. The JSON includes unverified figures and incomplete breakdowns. Amounts are in BDT before waivers.
+Run `npm run import:tuition` from the project root or the `server` folder to import `server/info/DIU_tuition_fees.json` into the same MongoDB search collection. Re-running the command updates the fee dataset after validation. The assistant uses these entries in place of the bundled PDF's sample fee table. The JSON includes unverified figures and incomplete breakdowns. Amounts are in BDT before waivers.
 
 ## Import admission requirements
 
-Run `npm run import:admissions` from the project root or the `server` folder to import or update `info/admission_requirements.json`. The import keeps undergraduate and postgraduate requirements, applicant qualification types, and the online and in-person document checklists distinct. Programs flagged as unverified and fields left blank are marked accordingly.
+Run `npm run import:admissions` from the project root or the `server` folder to import or update `server/info/admission_requirements.json`. The import keeps undergraduate and postgraduate requirements, applicant qualification types, and the online and in-person document checklists distinct. Programs flagged as unverified and fields left blank are marked accordingly.
 
 ## Import scholarships and waivers
 
-Run `npm run import:waivers` from the project root or the `server` folder to import or update `info/scholarships_waivers.json`. The import retains each rule’s eligible programs, application details, coverage, intake, and policy status. Confirm conflicting rules and unverified later intakes with DIU.
+Run `npm run import:waivers` from the project root or the `server` folder to import or update `server/info/scholarships_waivers.json`. The import retains each rule’s eligible programs, application details, coverage, intake, and policy status. Confirm conflicting rules and unverified later intakes with DIU.
 
 ## Try the chat
 
@@ -62,7 +62,7 @@ The chat endpoint is limited to 30 requests per client IP every 15 minutes. When
 
 ## Assistant scope and content coverage
 
-See [`info/chatbot_scope.json`](./info/chatbot_scope.json) for the maintained topic coverage, limitations, out-of-scope requests, and answering rules. The current data is partial: faculty-member details and current academic calendars, class routines, and results are not available. Fee figures and admission dates may be unverified or intake-specific. The assistant must identify those limits instead of filling gaps. Public fee schedules are in scope; personal student records and individual payment transactions are not.
+See [`server/info/chatbot_scope.json`](./server/info/chatbot_scope.json) for the maintained topic coverage, limitations, out-of-scope requests, and answering rules. The current data is partial: faculty-member details and current academic calendars, class routines, and results are not available. Fee figures and admission dates may be unverified or intake-specific. The assistant must identify those limits instead of filling gaps. Public fee schedules are in scope; personal student records and individual payment transactions are not.
 
 ## Enable AI answers
 
@@ -96,10 +96,10 @@ Imported tuition entries include a structured editor for total cost, admission p
 
 ## Freshness fields
 
-Time-sensitive records use `verified_at`, `valid_until`, and `source_url`. Dates use `YYYY-MM-DD`; set unknown dates to `null` instead of guessing. Chat answers warn when the verification date is missing or the validity date has passed, and include the official source URL when available. The admission date records are in `info/admissiondate.json`; import them with `npm run import:admissions`.
+Time-sensitive records use `verified_at`, `valid_until`, and `source_url`. Dates use `YYYY-MM-DD`; set unknown dates to `null` instead of guessing. Chat answers warn when the verification date is missing or the validity date has passed, and include the official source URL when available. The admission date records are in `server/info/admissiondate.json`; import them with `npm run import:admissions`.
 
 ## Answer quality evaluation
 
-Run `npm run eval` to evaluate the deterministic answer pipeline against the local JSON knowledge files. This does not require MongoDB or call a generative provider. It checks expected answer facts and cited passage IDs, prints pass rates by category, and writes detailed results to `eval/results/latest.json`. The benchmark questions and their supporting passage IDs are maintained in `eval/questions.json`.
+Run `npm run eval` from the project root or the `server` folder to evaluate the deterministic answer pipeline against the local JSON knowledge files. This does not require MongoDB or call a generative provider. It checks expected answer facts and cited passage IDs, prints pass rates by category, and writes detailed results to `server/eval/results/latest.json`. The benchmark questions and their supporting passage IDs are maintained in `server/eval/questions.json`.
 
 The panel stores unanswered question text (with common email, phone, and long-number patterns removed), but does not store full chat transcripts, account identities, or IP addresses. Admins can review, delete, or export this list as CSV. If configured AI providers are unavailable but local search answers the question, it is not added to the unanswered list.

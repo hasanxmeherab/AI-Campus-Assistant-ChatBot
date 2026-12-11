@@ -10,7 +10,8 @@
     "import:diu_knowledge_base.json": "node import-knowledge-base.js",
     "import:tuition": "node import-tuition.js",
     "import:admissions": "node import-admissions.js",
-    "import:waivers": "node import-waivers.js"
+    "import:waivers": "node import-waivers.js",
+    "eval": "node eval/run.js"
   },
   "dependencies": {
     "express": "^5.1.0",

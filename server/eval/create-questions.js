@@ -1,8 +1,8 @@
 import fs from 'node:fs'
-import { knowledgePassages } from '../server/knowledge-base.js'
-import { tuitionPassages } from '../server/tuition.js'
-import { admissionDatePassages, admissionPassages } from '../server/admissions.js'
-import { waiverPassages } from '../server/waivers.js'
+import { knowledgePassages } from '../knowledge-base.js'
+import { tuitionPassages } from '../tuition.js'
+import { admissionDatePassages, admissionPassages } from '../admissions.js'
+import { waiverPassages } from '../waivers.js'
 
 const read = (path) => JSON.parse(fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
 const kb = read('info/diu_knowledge_base.json')

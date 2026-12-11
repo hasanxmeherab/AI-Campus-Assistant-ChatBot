@@ -5,9 +5,9 @@ import { database, mongo } from './database.js'
 import { contactPassages, knowledgePassages } from './knowledge-base.js'
 
 const sourceId = 'diu_knowledge_base.json'
-const path = process.argv[2] || fileURLToPath(new URL('../info/diu_knowledge_base.json', import.meta.url))
+const path = process.argv[2] || fileURLToPath(new URL('./info/diu_knowledge_base.json', import.meta.url))
 const filename = basename(path)
-const contactsPath = fileURLToPath(new URL('../info/diucontactinfo.json', import.meta.url))
+const contactsPath = fileURLToPath(new URL('./info/diucontactinfo.json', import.meta.url))
 
 try {
   const data = JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''))

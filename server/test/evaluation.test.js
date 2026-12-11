@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
 test('evaluation set has at least one hundred valid, categorized questions', async () => {
-  const questions = JSON.parse(await readFile(new URL('../../eval/questions.json', import.meta.url), 'utf8'))
+  const questions = JSON.parse(await readFile(new URL('../eval/questions.json', import.meta.url), 'utf8'))
   assert.ok(questions.length >= 100)
   assert.equal(new Set(questions.map(({ id }) => id)).size, questions.length)
   for (const question of questions) {

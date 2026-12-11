@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url'
 import { admissionDatePassages, admissionPassages } from './admissions.js'
 import { database, mongo } from './database.js'
 
-const path = process.argv[2] || fileURLToPath(new URL('../info/admission_requirements.json', import.meta.url))
+const path = process.argv[2] || fileURLToPath(new URL('./info/admission_requirements.json', import.meta.url))
 const filename = basename(path)
-const datePath = fileURLToPath(new URL('../info/admissiondate.json', import.meta.url))
+const datePath = fileURLToPath(new URL('./info/admissiondate.json', import.meta.url))
 
 try {
   const data = JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''))

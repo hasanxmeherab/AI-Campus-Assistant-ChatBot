@@ -1,12 +1,12 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
-import { answerQuestion } from '../server/chat.js'
-import { admissionDatePassages, admissionPassages } from '../server/admissions.js'
-import { contactPassages, knowledgePassages } from '../server/knowledge-base.js'
-import { tuitionPassages } from '../server/tuition.js'
-import { waiverPassages } from '../server/waivers.js'
-import { appendFreshnessWarning } from '../server/freshness.js'
+import { answerQuestion } from '../chat.js'
+import { admissionDatePassages, admissionPassages } from '../admissions.js'
+import { contactPassages, knowledgePassages } from '../knowledge-base.js'
+import { tuitionPassages } from '../tuition.js'
+import { waiverPassages } from '../waivers.js'
+import { appendFreshnessWarning } from '../freshness.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), 'utf8'))

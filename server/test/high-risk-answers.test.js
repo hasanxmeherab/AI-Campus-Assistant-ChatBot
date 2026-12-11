@@ -12,6 +12,23 @@ const admissionPassage = {
   valid_until: null,
   source_url: 'https://daffodilvarsity.edu.bd/admission',
 }
+const springDatePassage = {
+  section: 'Admission dates / Spring 2027',
+  text: 'Spring 2027 application and admission test dates.',
+  admission_dates: {
+    semester: 'Spring 2027 (Bi & Tri Semester)',
+    status: 'Active',
+    last_date_to_apply: '2026-12-21',
+    admission_test_dates: ['2026-12-25', '2026-12-26'],
+    verified_at: null,
+    valid_until: null,
+    source_url: 'https://daffodilvarsity.edu.bd/',
+  },
+  verified_at: null,
+  valid_until: null,
+  source_url: 'https://daffodilvarsity.edu.bd/',
+  urls: ['https://daffodilvarsity.edu.bd/'],
+}
 const waiverPassage = {
   section: 'Scholarships and waivers / Entry merit waiver / Undergraduate',
   text: 'Entry merit waiver. Applicant category: Undergraduate. Required grades: SSC and HSC GPA 5.00. Policy-listed percentage: 50%. Intake: Spring 2027.',
@@ -37,9 +54,19 @@ const database = {
 }
 
 test('admission date handler returns the indexed deadline and cites its source', () => {
-  const result = findAdmissionDateAnswer([admissionPassage], 'What is the Spring 2027 application deadline?')
-  assert.match(result.answer, /Dec 22, 2026/)
-  assert.equal(result.sources[0].source_url, admissionPassage.source_url)
+  const result = findAdmissionDateAnswer([springDatePassage], 'What is the Spring 2027 application deadline?')
+  assert.equal(result.answer, 'Last date for application is: Dec 21, 2026.')
+  assert.equal(result.sources[0].source_url, springDatePassage.source_url)
+})
+
+test('admission date question returns application deadline and test dates on separate lines', () => {
+  const result = findAdmissionDateAnswer([springDatePassage], 'Admission date for Spring 2027')
+  assert.equal(result.answer, 'Last date for application is: Dec 21, 2026\nAdmission date is: Dec 25, 2026 and Dec 26, 2026.')
+})
+
+test('date question for a semester without a published listing says the university has not published it', () => {
+  const result = findAdmissionDateAnswer([springDatePassage], 'Admission date for Fall 2027')
+  assert.equal(result.answer, 'The university has not published the admission dates for Fall 2027 yet.')
 })
 
 test('admission date handler declines to confirm the next intake', () => {

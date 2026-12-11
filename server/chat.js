@@ -166,7 +166,7 @@ export function findAdmissionDateAnswer(passages, question) {
   if (!dateIntent) return null
   const structured = passages.filter(({ admission_dates }) => admission_dates)
   if (structured.length) {
-    const namedIntake = question.match(/\b(spring|summer)\s+2027\b/i)?.[0]
+    const namedIntake = question.match(/\b(spring|summer|fall|autumn|winter)\s+20\d{2}\b/i)?.[0]
     const verifySpecific = Boolean(namedIntake && /\b(?:verified|confirm|confirmed)\b/i.test(question))
     const wantsUpcoming = !verifySpecific && (/\b(?:next|upcoming|current)\b/i.test(question) || query.includes('cycle') || (!namedIntake && query.includes('intake')))
     if (wantsUpcoming) {
@@ -182,10 +182,16 @@ export function findAdmissionDateAnswer(passages, question) {
       }
     }
     const selected = namedIntake
-      ? structured.find(({ admission_dates }) => admission_dates.semester?.toLowerCase().startsWith(namedIntake.toLowerCase().split(' ')[0]))
+      ? structured.find(({ admission_dates, section }) =>
+        admission_dates.semester?.toLowerCase().startsWith(namedIntake.toLowerCase()) ||
+        section.toLowerCase().includes(namedIntake.toLowerCase()),
+      )
       : structured.find(({ admission_dates }) => admission_dates.semester?.startsWith('Spring'))
     if (selected) {
       const info = selected.admission_dates
+      if (/not yet announced|not published/i.test(info.status ?? '') || (!info.last_date_to_apply && !(info.admission_test_dates?.length))) {
+        return { answer: `The university has not published the admission dates for ${namedIntake ?? info.semester} yet.`, sources: [citePassage(selected)] }
+      }
       if (/\b(?:verified|confirm|confirmed)\b/i.test(question) && !info.verified_at) {
         return { answer: `The listed ${info.semester} dates are not independently verified. Please confirm them on DIU’s official site.`, sources: [citePassage(selected)] }
       }
@@ -194,15 +200,23 @@ export function findAdmissionDateAnswer(passages, question) {
       const asksDeadline = query.some((term) => ['deadline', 'apply', 'application'].includes(term))
       const asksTest = query.some((term) => ['test', 'exam'].includes(term))
       const formatDate = (value) => new Date(`${value}T00:00:00.000Z`).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-      if (asksDeadline && deadline) return { answer: `The dataset lists the ${info.semester} application deadline as ${formatDate(deadline)}. Please confirm the current deadline with DIU.`, sources: [citePassage(selected)] }
-      if (asksTest && testDates.length) return { answer: `The dataset lists ${info.semester} admission test dates as ${testDates.map(formatDate).join(' and ')}. Please confirm the current schedule with DIU.`, sources: [citePassage(selected)] }
-      if (deadline || testDates.length) return { answer: `The dataset lists ${info.semester} applications by ${deadline ? formatDate(deadline) : 'an unlisted date'} and admission tests on ${testDates.map(formatDate).join(' and ') || 'unlisted dates'}. Please confirm the current schedule with DIU.`, sources: [citePassage(selected)] }
+      if (asksDeadline && deadline) return { answer: `Last date for application is: ${formatDate(deadline)}.`, sources: [citePassage(selected)] }
+      if (asksTest && testDates.length) return { answer: `Admission date is: ${testDates.map(formatDate).join(' and ')}.`, sources: [citePassage(selected)] }
+      if (deadline || testDates.length) return {
+        answer: `Last date for application is: ${deadline ? formatDate(deadline) : 'not listed'}\nAdmission date is: ${testDates.map(formatDate).join(' and ') || 'not listed'}.`,
+        sources: [citePassage(selected)],
+      }
     }
+    if (namedIntake) return { answer: `The university has not published the admission dates for ${namedIntake} yet.`, sources: [] }
     const notAnnounced = structured.find(({ section }) => /General admission/.test(section))
-    if (notAnnounced) return { answer: 'Summer 2027 general admission has not yet been announced in the indexed data. Please confirm with DIU.', sources: [citePassage(notAnnounced)] }
+    if (notAnnounced) return { answer: 'The university has not published the Summer 2027 general admission dates yet.', sources: [citePassage(notAnnounced)] }
   }
   const passage = passages.find(({ section }) => /^Admissions$/i.test(section) || /admission dates|admission deadlines/i.test(section))
   if (!passage) return { answer: 'I don’t have a confirmed admission date for that intake. Please check DIU’s current admission notice.', sources: [] }
+  const requestedSemester = question.match(/\b(spring|summer|fall|autumn|winter)\s+20\d{2}\b/i)?.[0]
+  if (requestedSemester && !/^spring\s+2027$/i.test(requestedSemester)) {
+    return { answer: `The university has not published the admission dates for ${requestedSemester} yet.`, sources: [citePassage(passage)] }
+  }
   const namesKnownIntake = /spring\s+2027/i.test(question)
   if (/\b(?:next|upcoming)\b/i.test(question) || query.includes('cycle') || (query.includes('intake') && !namesKnownIntake) || (/\bcurrent\b/i.test(question) && !namesKnownIntake)) {
     return { answer: 'The indexed information does not confirm the current or next admission cycle. Please check DIU’s current admission notice.', sources: [citePassage(passage)] }
@@ -214,10 +228,10 @@ export function findAdmissionDateAnswer(passages, question) {
   const asksDeadline = query.some((term) => ['deadline', 'apply', 'application'].includes(term))
   const asksTest = query.some((term) => ['test', 'exam'].includes(term))
   const answer = asksDeadline && !asksTest
-    ? `The indexed note lists the ${intake} application deadline as ${deadline}. Please confirm the current deadline on DIU’s admission notice.`
+    ? `Last date for application is: ${deadline}.`
     : asksTest && !asksDeadline
-      ? `The indexed note lists the ${intake} admission test as ${testDate}. Please confirm the current schedule on DIU’s admission notice.`
-      : `The indexed note lists ${intake} applications by ${deadline} and the admission test on ${testDate}. Please confirm the current dates on DIU’s admission notice.`
+      ? `Admission date is: ${testDate}.`
+      : `Last date for application is: ${deadline}\nAdmission date is: ${testDate}.`
   return { answer, sources: [citePassage(passage)] }
 }
 

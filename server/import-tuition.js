@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { database, mongo } from './database.js'
 import { tuitionPassages } from './tuition.js'
 
-const path = process.argv[2] || fileURLToPath(new URL('../info/DIU_tuition_fees.json', import.meta.url))
+const path = process.argv[2] || fileURLToPath(new URL('./info/DIU_tuition_fees.json', import.meta.url))
 const filename = basename(path)
 
 try {

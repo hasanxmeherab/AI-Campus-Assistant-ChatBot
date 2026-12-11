@@ -5,7 +5,7 @@ import { database, mongo } from './database.js'
 import { waiverPassages } from './waivers.js'
 
 const sourceId = 'scholarships_waivers.json'
-const path = process.argv[2] || fileURLToPath(new URL('../info/scholarships_waivers.json', import.meta.url))
+const path = process.argv[2] || fileURLToPath(new URL('./info/scholarships_waivers.json', import.meta.url))
 const filename = basename(path)
 
 try {

@@ -11,7 +11,7 @@ import { searchPassages } from './search.js'
 import { appendFreshnessWarning } from './freshness.js'
 
 const clientDirectory = fileURLToPath(new URL('../client/dist/', import.meta.url))
-const knowledgeBaseMetadata = JSON.parse(readFileSync(new URL('../info/diu_knowledge_base.json', import.meta.url), 'utf8')).metadata
+const knowledgeBaseMetadata = JSON.parse(readFileSync(new URL('./info/diu_knowledge_base.json', import.meta.url), 'utf8')).metadata
 const app = express()
 const invalidChatMessage = `Enter a message of up to ${maxQuestionLength} characters and valid chat history.`
 
@@ -130,7 +130,7 @@ app.post('/api/chat', chatRateLimit, express.json({ limit: '320kb' }), async (re
 app.use('/api/admin', express.json({ limit: '16kb' }), createAdminRouter(database))
 
 app.get('/api/sources/diu-knowledge-base', (_request, response) => {
-  response.sendFile(fileURLToPath(new URL('../info/diu_knowledge_base.pdf', import.meta.url)))
+  response.sendFile(fileURLToPath(new URL('./info/diu_knowledge_base.pdf', import.meta.url)))
 })
 
 app.use('/api/chat', (error, _request, response, next) => {
