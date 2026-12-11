@@ -17,6 +17,7 @@ const invalidChatMessage = `Enter a message of up to ${maxQuestionLength} charac
 const allowedApiOrigins = new Set([
   'http://127.0.0.1:5173',
   'http://localhost:5173',
+  'https://diu-campus-assistant.vercel.app',
   process.env.CLIENT_ORIGIN?.trim().replace(/\/$/, ''),
 ].filter(Boolean))
 
