@@ -34,7 +34,7 @@ To serve a production build through Express, run `npm run build` in `client` whi
 
 ## Import the DIU knowledge base
 
-Run `npm run import:diu_knowledge_base.json` from the project root or the `server` folder to load `info/diu_knowledge_base.json` into MongoDB. This adds campus information, an undergraduate program list, waiver notes, services, and contact details. Re-running the command replaces the previous import of this file.
+Run `npm run import:diu_knowledge_base.json` from the project root or the `server` folder to load `info/diu_knowledge_base.json` and `info/diucontactinfo.json` into MongoDB. This adds campus information, an undergraduate program list, waiver notes, services, and current contact details. Re-running the command replaces both imports.
 
 To import a text-based PDF, run `npm run import:pdf -- "path/to/document.pdf"`. PDF imports retain source page numbers and any URLs in the excerpts.
 
@@ -54,7 +54,7 @@ Run `npm run import:waivers` from the project root or the `server` folder to imp
 
 ## Try the chat
 
-After importing the knowledge base, open [the campus assistant](http://127.0.0.1:5173/#chat) and select a suggested question or enter your own. Try “When does the library open?” and then “And on Fridays?” You can also ask general questions when an AI provider is configured. DIU answers use the imported material, and the API retains supporting citations for verification.
+After importing the knowledge base, open the dedicated [campus assistant page](http://127.0.0.1:5173/chat) and select a suggested question or enter your own. Try “When does the library open?” and then “And on Fridays?” You can also ask general questions when an AI provider is configured. DIU answers use the imported material, and the API retains supporting citations for verification.
 
 `POST /api/chat` accepts a `question` string of up to 4,000 characters and optional `history` ordered oldest first. Each history entry has a `role` of `user` or `assistant` and a `content` string. The tab keeps the transcript until reload or **New chat**. It sends up to 60 recent messages and 48,000 characters of history with each request.
 
@@ -70,7 +70,7 @@ See [`info/chatbot_scope.json`](./info/chatbot_scope.json) for the maintained to
 
 1. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey).
 2. Add `GEMINI_API_KEY=your_key_here` to `server/.env`. If you already keep your settings in the root `.env`, add it there instead. Keep the key in your server environment.
-3. Restart Express with `npm start` from the project root and ask “What time does the library close on Fridays?” in the [campus chat](http://127.0.0.1:5173/#chat).
+3. Restart Express with `npm start` from the project root and ask “What time does the library close on Fridays?” in the [campus chat](http://127.0.0.1:5173/chat).
 
 Gemini uses `gemini-3.1-flash-lite` for answers and `gemini-embedding-2` for document retrieval. Both have a free tier subject to project quotas. Set `GEMINI_MODEL` to choose a different Gemini text model with structured output support. [Gemini pricing](https://aistudio.google.com/docs/pricing)
 
@@ -91,5 +91,15 @@ If no AI key is configured or all configured providers fail or reach their quota
 Set `ADMIN_USERNAME` (defaults to `admin`) and a strong `ADMIN_PASSWORD` in the root `.env` or `server/.env`, then restart the API. Open `/admin` on the frontend (for example, `http://127.0.0.1:5173/admin`) and sign in with those credentials. Admin access is disabled when `ADMIN_PASSWORD` is empty. Sessions use an HTTP-only, same-site cookie and expire after eight hours; restarting the API signs admins out.
 
 The panel can add, edit, and delete indexed knowledge entries for faculty, departments, fees, deadlines, and requirements. Changes to imported entries are stored in MongoDB and can be replaced if you re-run the matching import command from its JSON source. New admin entries are stored separately and included in document search.
+
+Imported tuition entries include a structured editor for total cost, admission payment, average semester fee, tuition, other fees, credits, and duration. These values drive the direct fee answers. Admission and waiver passages that only support text edits are labeled **Text-only edit, does not affect structured answers**.
+
+## Freshness fields
+
+Time-sensitive records use `verified_at`, `valid_until`, and `source_url`. Dates use `YYYY-MM-DD`; set unknown dates to `null` instead of guessing. Chat answers warn when the verification date is missing or the validity date has passed, and include the official source URL when available. The admission date records are in `info/admissiondate.json`; import them with `npm run import:admissions`.
+
+## Answer quality evaluation
+
+Run `npm run eval` to evaluate the deterministic answer pipeline against the local JSON knowledge files. This does not require MongoDB or call a generative provider. It checks expected answer facts and cited passage IDs, prints pass rates by category, and writes detailed results to `eval/results/latest.json`. The benchmark questions and their supporting passage IDs are maintained in `eval/questions.json`.
 
 The panel stores unanswered question text (with common email, phone, and long-number patterns removed), but does not store full chat transcripts, account identities, or IP addresses. Admins can review, delete, or export this list as CSV. If configured AI providers are unavailable but local search answers the question, it is not added to the unanswered list.
