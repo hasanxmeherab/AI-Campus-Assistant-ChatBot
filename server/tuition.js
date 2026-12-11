@@ -51,14 +51,18 @@ export function tuitionPassages(data) {
       throw new Error(`Invalid or duplicate tuition entry at position ${index + 1}.`)
     }
     seen.add(program.program.toLowerCase())
-    const feeConflict = program.program === 'Software Engineering (SWE)'
-      ? data.notes.find((note) => /^SWE conflicting total reported:/i.test(note))
+    const feeConflict = program.program === 'SWE - Data Science'
+      ? data.notes.find((note) => /^SWE Data Science conflicting total reported:/i.test(note))
       : undefined
+    const feeDetailCaveat = program.program === 'Software Engineering (SWE)'
+      ? undefined
+      : 'Detailed lab, library, registration and exam fees are not verified.'
     const text = [
       `${program.program} (${program.faculty}) — local undergraduate fees in BDT before waivers.`,
       ...Object.entries(fieldLabels).map(([field, label]) => `${label}: ${formatValue(field, program[field])}`),
       `Session: ${session}. Status: ${program.status}.`,
-      'Admission and average semester payments are included in the total program cost. Other fees are a calculated balance, and individual lab, library, registration, and exam fees are unavailable.',
+      'Admission and average semester payments are included in the total program cost. Other fees are a calculated balance.',
+      feeDetailCaveat,
       feeConflict,
     ].filter(Boolean).join('\n')
     return {
@@ -128,7 +132,9 @@ export function findProgramTuition(passages, query) {
   if (shownFields.size > 1 && (shownFields.has('admission_payment') || shownFields.has('average_semester_fee'))) {
     lines.push('Admission and semester payments are part of the total.')
   }
-  if (tuition.feeConflict && shownFields.has('total_cost')) lines.push(tuition.feeConflict)
+  if (tuition.program === 'SWE - Data Science' && tuition.feeConflict && shownFields.has('total_cost')) {
+    lines.push(tuition.feeConflict)
+  }
   return {
     answer: `Here’s what I have for ${tuition.program}:\n${lines.join('\n')}\n\nThese figures are before waivers. Confirm the amounts for your intake with DIU Admissions.`,
     passages: [passage],
