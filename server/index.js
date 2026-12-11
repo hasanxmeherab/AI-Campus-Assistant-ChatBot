@@ -14,6 +14,11 @@ const clientDirectory = fileURLToPath(new URL('../client/dist/', import.meta.url
 const knowledgeBaseMetadata = JSON.parse(readFileSync(new URL('./info/diu_knowledge_base.json', import.meta.url), 'utf8')).metadata
 const app = express()
 const invalidChatMessage = `Enter a message of up to ${maxQuestionLength} characters and valid chat history.`
+const allowedApiOrigins = new Set([
+  'http://127.0.0.1:5173',
+  'http://localhost:5173',
+  process.env.CLIENT_ORIGIN?.trim().replace(/\/$/, ''),
+].filter(Boolean))
 
 app.disable('x-powered-by')
 
@@ -34,8 +39,7 @@ app.use('/api', (request, response, next) => {
   let parsed
   try { parsed = new URL(origin) } catch { return response.status(403).json({ error: 'Cross-origin API requests are not allowed.' }) }
   const sameOrigin = parsed.host === request.get('host') && parsed.protocol === `${request.protocol}:`
-  const viteOrigin = ['http://127.0.0.1:5173', 'http://localhost:5173'].includes(origin)
-  if (!sameOrigin && !viteOrigin) return response.status(403).json({ error: 'Cross-origin API requests are not allowed.' })
+  if (!sameOrigin && !allowedApiOrigins.has(origin)) return response.status(403).json({ error: 'Cross-origin API requests are not allowed.' })
   next()
 })
 
