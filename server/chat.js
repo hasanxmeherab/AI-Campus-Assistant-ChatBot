@@ -298,15 +298,20 @@ export async function answerQuestion(database, question, history = [], { disable
   }
 
   const originalQuery = normalizeQuestion(question)
-  if (/\b(?:admission|admissions)\b/i.test(question) && /\b(?:phone|telephone|number|call|helpline|mobile)\b/i.test(question)) {
+  if (/\b(?:admission|admissions)\b/i.test(question) && /\b(?:phone|telephone|number|call|helpline|hotline|mobile)\b/i.test(question)) {
     const contacts = await listPassages(database)
     const contact = contacts.find(({ filename, section, text }) =>
       filename === 'diucontactinfo.json' && /contact\s*\/\s*admission office/i.test(section) && /\+?\d[\d\s()-]{7,}/.test(text),
     ) || contacts.find(({ section, text }) =>
       /contact\s*\/\s*admission office/i.test(section) && /\+?\d[\d\s()-]{7,}/.test(text),
     )
-    const phone = contact?.text.match(/\+?\d[\d\s()-]{7,}/)?.[0]
-    if (contact && phone) return { answer: `The DIU Admissions Office helpline is ${phone}.`, sources: [citePassage(contact)] }
+    const localPhone = contact?.text.match(/Admission helpline \(local dialing\):\s*(\+?\d[\d\s()-]{7,})/i)?.[1]?.trim()
+    const internationalPhone = contact?.text.match(/International admission helpline:\s*(\+?\d[\d\s()-]{7,})/i)?.[1]?.trim()
+    const phone = localPhone || internationalPhone || contact?.text.match(/\+?\d[\d\s()-]{7,}/)?.[0]
+    if (contact && phone) {
+      const numbers = [localPhone && `${localPhone} (local dialing)`, internationalPhone && `${internationalPhone} (international format)`].filter(Boolean)
+      return { answer: `The DIU Admissions Office helpline is ${numbers.join(' or ') || phone}.`, sources: [citePassage(contact)] }
+    }
   }
   if (originalQuery.includes('department') && (originalQuery.includes('program') || originalQuery.includes('offer') || originalQuery.includes('have') || originalQuery.includes('list') || originalQuery.includes('faculty'))) {
     const answer = findDepartmentAnswer(await listPassages(database), question)
