@@ -1,9 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { askAdmissionProgram, findAdmissionAnswer, needsAdmissionProgram } from './admissions.js'
 import { aiProviders, continueConversation, generateAnswer } from './ai.js'
+import { contactPassages } from './knowledge-base.js'
 import { listPassages, rankKeywordPassages, terms } from './search.js'
 import { findProgramTuition } from './tuition.js'
 
 const seedFilename = 'diu_knowledge_base.pdf'
+const admissionContactPassage = contactPassages(JSON.parse(readFileSync(new URL('./info/diucontactinfo.json', import.meta.url), 'utf8')))
+  .find(({ section }) => /contact\s*\/\s*admission office/i.test(section))
 const replyUnavailable = 'I’m having trouble replying right now. Could you try again in a bit?'
 const smallTalk = [
   [/^(?:hi+|hey+|hello+)(?: there)?$/i, 'Hey! What’s on your mind?'],
@@ -299,18 +303,13 @@ export async function answerQuestion(database, question, history = [], { disable
 
   const originalQuery = normalizeQuestion(question)
   if (/\b(?:admission|admissions)\b/i.test(question) && /\b(?:phone|telephone|number|call|helpline|hotline|mobile)\b/i.test(question)) {
-    const contacts = await listPassages(database)
-    const contact = contacts.find(({ filename, section, text }) =>
-      filename === 'diucontactinfo.json' && /contact\s*\/\s*admission office/i.test(section) && /\+?\d[\d\s()-]{7,}/.test(text),
-    ) || contacts.find(({ section, text }) =>
-      /contact\s*\/\s*admission office/i.test(section) && /\+?\d[\d\s()-]{7,}/.test(text),
-    )
+    const contact = admissionContactPassage
     const localPhone = contact?.text.match(/Admission helpline \(local dialing\):\s*(\+?\d[\d\s()-]{7,})/i)?.[1]?.trim()
     const internationalPhone = contact?.text.match(/International admission helpline:\s*(\+?\d[\d\s()-]{7,})/i)?.[1]?.trim()
     const phone = localPhone || internationalPhone || contact?.text.match(/\+?\d[\d\s()-]{7,}/)?.[0]
     if (contact && phone) {
       const numbers = [localPhone && `${localPhone} (local dialing)`, internationalPhone && `${internationalPhone} (international format)`].filter(Boolean)
-      return { answer: `The DIU Admissions Office helpline is ${numbers.join(' or ') || phone}.`, sources: [citePassage(contact)] }
+      return { answer: `The DIU Admissions Office helpline is ${numbers.join(' or ') || phone}.`, sources: [citePassage({ ...contact, filename: 'diucontactinfo.json' })] }
     }
   }
   if (originalQuery.includes('department') && (originalQuery.includes('program') || originalQuery.includes('offer') || originalQuery.includes('have') || originalQuery.includes('list') || originalQuery.includes('faculty'))) {
