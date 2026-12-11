@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
+    "test": "node --test",
     "import:pdf": "node import-pdf.js",
     "import:diu_knowledge_base.json": "node import-knowledge-base.js",
     "import:tuition": "node import-tuition.js",

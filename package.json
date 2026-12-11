@@ -18,6 +18,7 @@
     "import:tuition": "node server/import-tuition.js",
     "import:admissions": "node server/import-admissions.js",
     "import:waivers": "node server/import-waivers.js",
-    "start": "npm start --workspace server"
+    "start": "npm start --workspace server",
+    "test": "npm test --workspace server"
   }
 }

@@ -55,6 +55,21 @@ function csvCell(value) {
   return `"${safe.replaceAll('"', '""')}"`
 }
 
+const tuitionEditFields = ['total_cost', 'admission_payment', 'average_semester_fee', 'tuition_fee', 'other_fees_calculated', 'credits', 'duration_years']
+
+export function applyAdminPassageEdit(passage, section, text, tuitionUpdate) {
+  const updated = { ...passage, section, text }
+  if (passage.tuition) {
+    if (!tuitionUpdate || tuitionEditFields.some((field) =>
+      !Object.hasOwn(tuitionUpdate, field) || (tuitionUpdate[field] !== null &&
+        (!Number.isFinite(tuitionUpdate[field]) || tuitionUpdate[field] < 0)))) {
+      throw new Error('Provide valid structured tuition values for this record.')
+    }
+    updated.tuition = { ...passage.tuition, ...Object.fromEntries(tuitionEditFields.map((field) => [field, tuitionUpdate[field]])) }
+  }
+  return updated
+}
+
 export function createAdminRouter(database) {
   const router = Router()
   const knowledge = database.collection('knowledgeSources')
@@ -114,6 +129,8 @@ export function createAdminRouter(database) {
         source: source.filename,
         section: passage.section || source.filename,
         text: passage.text || '',
+        tuition: passage.tuition || null,
+        textOnlyForStructuredAnswers: Boolean(passage.admission || passage.waiver),
         updatedAt: source.adminUpdatedAt || source.importedAt || null,
       })))
       records.push(...customRecords.map((record) => ({
@@ -152,7 +169,11 @@ export function createAdminRouter(database) {
         const sourceId = parts.join(':')
         const source = await knowledge.findOne({ _id: sourceId })
         if (!source?.passages?.[index]) return response.status(404).json({ error: 'Record not found.' })
-        source.passages[index] = { ...source.passages[index], section, text }
+        try {
+          source.passages[index] = applyAdminPassageEdit(source.passages[index], section, text, request.body?.tuition)
+        } catch (error) {
+          return response.status(400).json({ error: error.message })
+        }
         source.adminUpdatedAt = new Date()
         await knowledge.replaceOne({ _id: sourceId }, source)
       } else return response.status(400).json({ error: 'Invalid record.' })
