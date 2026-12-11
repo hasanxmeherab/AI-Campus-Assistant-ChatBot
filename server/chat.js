@@ -302,14 +302,22 @@ export async function answerQuestion(database, question, history = [], { disable
   }
 
   const originalQuery = normalizeQuestion(question)
-  if (/\b(?:admission|admissions)\b/i.test(question) && /\b(?:phone|telephone|number|call|helpline|hotline|mobile)\b/i.test(question)) {
+  const asksAdmissionContact = /\b(?:admission|admissions)\b/i.test(question) &&
+    /\b(?:phone|telephone|number|call|helpline|hotline|mobile|contact)\b/i.test(question)
+  const asksGenericContact = /\b(?:contact number|phone number|telephone number|hotline|helpline)\b/i.test(question)
+  const asksForContactFollowUp = /\b(?:number|contact|phone|telephone|call|helpline|hotline|mobile)\b/i.test(question) &&
+    history.slice(-4).some(({ role, content }) => role === 'user' && /\b(?:admission|admissions)\b/i.test(content))
+  if (asksAdmissionContact || asksGenericContact || asksForContactFollowUp) {
     const contact = admissionContactPassage
     const localPhone = contact?.text.match(/Admission helpline \(local dialing\):\s*(\+?\d[\d\s()-]{7,})/i)?.[1]?.trim()
     const internationalPhone = contact?.text.match(/International admission helpline:\s*(\+?\d[\d\s()-]{7,})/i)?.[1]?.trim()
+    const admissionEmail = contact?.text.match(/Admission email:\s*([\w.+-]+@[\w.-]+\.[a-z]{2,})/i)?.[1]
     const phone = localPhone || internationalPhone || contact?.text.match(/\+?\d[\d\s()-]{7,}/)?.[0]
     if (contact && phone) {
-      const numbers = [localPhone && `${localPhone} (local dialing)`, internationalPhone && `${internationalPhone} (international format)`].filter(Boolean)
-      return { answer: `The DIU Admissions Office helpline is ${numbers.join(' or ') || phone}.`, sources: [citePassage({ ...contact, filename: 'diucontactinfo.json' })] }
+      const numbers = [localPhone, internationalPhone].filter(Boolean)
+      const helpline = numbers.join(' or ') || phone
+      const email = admissionEmail ? ` You can also email them at ${admissionEmail}.` : ''
+      return { answer: `The DIU Admissions Office helpline is ${helpline}.${email}`, sources: [citePassage({ ...contact, filename: 'diucontactinfo.json' })] }
     }
   }
   if (originalQuery.includes('department') && (originalQuery.includes('program') || originalQuery.includes('offer') || originalQuery.includes('have') || originalQuery.includes('list') || originalQuery.includes('faculty'))) {
