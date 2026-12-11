@@ -11,6 +11,7 @@
     "import:tuition": "node import-tuition.js",
     "import:admissions": "node import-admissions.js",
     "import:waivers": "node import-waivers.js",
+    "import:financial_aid": "node import-financial-aid.js",
     "eval": "node eval/run.js"
   },
   "dependencies": {

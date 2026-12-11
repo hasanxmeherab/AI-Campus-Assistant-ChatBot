@@ -100,7 +100,7 @@ function CampusChat() {
       if (!response.ok) throw new Error(result.error || 'Could not reach the assistant.')
       reply = { role: 'assistant', text: result.answer, notice: result.notice, disclaimer: result.disclaimer, lastUpdated: result.lastUpdated }
     } catch {
-      reply = { role: 'error', text: 'I canâ€™t reach the campus assistant right now. The server may be offline. Please try again in a moment, or contact the Admissions Office below.', question: text }
+      reply = { role: 'error', text: 'I can not reach the campus assistant right now. The server may be offline. Please try again in a moment, or contact the Admissions Office below.', question: text }
     } finally {
       if (activeRequest.current === controller) {
         activeRequest.current = null
