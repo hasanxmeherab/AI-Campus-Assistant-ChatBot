@@ -19,6 +19,7 @@ async function adminRequest(path, options = {}) {
 export default function AdminPanel() {
   const [enabled, setEnabled] = useState(true)
   const [authenticated, setAuthenticated] = useState(false)
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [tab, setTab] = useState('content')
   const [records, setRecords] = useState([])
@@ -52,7 +53,7 @@ export default function AdminPanel() {
     event.preventDefault()
     setBusy(true); setNotice('')
     try {
-      await adminRequest('/login', { method: 'POST', body: JSON.stringify({ password }) })
+      await adminRequest('/login', { method: 'POST', body: JSON.stringify({ username, password }) })
       setPassword(''); setAuthenticated(true)
       await Promise.all([loadContent(), loadQuestions()])
     } catch (error) { setNotice(error.message) } finally { setBusy(false) }
@@ -104,7 +105,10 @@ export default function AdminPanel() {
         {notice && <p role="status" className="mb-4 rounded-lg border border-violet-200 bg-white p-3 text-sm">{notice}</p>}
         {!enabled ? <div className="rounded-2xl bg-white p-6 shadow-sm"><h2 className="text-xl font-bold">Admin access is disabled</h2><p className="mt-2 text-[#625773]">Set ADMIN_PASSWORD in the server environment, then restart the API.</p></div> : !authenticated ? (
           <form onSubmit={signIn} className="max-w-md rounded-2xl bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-bold">Sign in</h2><label className="mt-4 block text-sm font-semibold" htmlFor="admin-password">Admin password</label>
+            <h2 className="text-xl font-bold">Sign in</h2>
+            <label className="mt-4 block text-sm font-semibold" htmlFor="admin-username">Username</label>
+            <input className={field} id="admin-username" type="text" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required />
+            <label className="mt-4 block text-sm font-semibold" htmlFor="admin-password">Password</label>
             <input className={field} id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
             <button className={`${button} mt-4`} disabled={busy}>Sign in</button>
           </form>

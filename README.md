@@ -1,6 +1,6 @@
 # DIU Campus Assistant
 
-The DIU Admissions Guide includes a university overview, application instructions, a searchable FAQ, and official DIU resources. The homepage works with the frontend alone. Select **Ask Assistant** or visit `/#chat` to open the English campus chat, which uses Express and MongoDB to answer from imported university documents.
+The DIU Admissions Guide includes a university overview, application instructions, a searchable FAQ, and official DIU resources. The homepage works with the frontend alone. Select **Ask Assistant** or visit `/chat` to open the dedicated English campus chat page, which uses Express and MongoDB to answer from imported university documents.
 
 ## Run locally
 
@@ -88,7 +88,7 @@ If no AI key is configured or all configured providers fail or reach their quota
 
 ## Admin panel
 
-Set a strong `ADMIN_PASSWORD` in the root `.env` or `server/.env`, then restart the API. Open `/#admin` on the frontend or choose **Admin** in the footer and sign in. Admin access is disabled when this setting is empty. Sessions use an HTTP-only, same-site cookie and expire after eight hours; restarting the API signs admins out.
+Set `ADMIN_USERNAME` (defaults to `admin`) and a strong `ADMIN_PASSWORD` in the root `.env` or `server/.env`, then restart the API. Open `/admin` on the frontend (for example, `http://127.0.0.1:5173/admin`) and sign in with those credentials. Admin access is disabled when `ADMIN_PASSWORD` is empty. Sessions use an HTTP-only, same-site cookie and expire after eight hours; restarting the API signs admins out.
 
 The panel can add, edit, and delete indexed knowledge entries for faculty, departments, fees, deadlines, and requirements. Changes to imported entries are stored in MongoDB and can be replaced if you re-run the matching import command from its JSON source. New admin entries are stored separately and included in document search.
 

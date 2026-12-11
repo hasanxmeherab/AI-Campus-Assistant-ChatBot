@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { maxAnswerLength, maxHistoryCharacters, maxHistoryMessages, maxQuestionLength } from '../../chat-limits.js'
 import './styles.css'
@@ -44,7 +44,7 @@ function ChatMessage({ message, onRetry, pending }) {
       <div className="min-w-0 rounded-2xl rounded-tl-sm border border-[#e6dff1] bg-white px-4 py-3 shadow-[0_4px_16px_#30234f08] sm:px-5">
         <p className="mb-1 text-sm font-semibold text-[#3d2d5b]">Campus Assistant</p>
         <div className="break-words leading-relaxed text-[#302741]">
-          {message.text.split('\n').map((line, index) => line.startsWith('• ') || line.startsWith('- ')
+          {message.text.split('\n').map((line, index) => line.startsWith('â€¢ ') || line.startsWith('- ')
             ? <p key={index} className="ml-4 list-item list-disc">{line.slice(2)}</p>
             : <p key={index} className={line ? 'whitespace-pre-wrap' : 'h-2'}>{line}</p>)}
         </div>
@@ -100,7 +100,7 @@ function CampusChat() {
       if (!response.ok) throw new Error(result.error || 'Could not reach the assistant.')
       reply = { role: 'assistant', text: result.answer, notice: result.notice, disclaimer: result.disclaimer, lastUpdated: result.lastUpdated }
     } catch {
-      reply = { role: 'error', text: 'I can’t reach the campus assistant right now. The server may be offline. Please try again in a moment, or contact the Admissions Office below.', question: text }
+      reply = { role: 'error', text: 'I canâ€™t reach the campus assistant right now. The server may be offline. Please try again in a moment, or contact the Admissions Office below.', question: text }
     } finally {
       if (activeRequest.current === controller) {
         activeRequest.current = null
@@ -149,7 +149,7 @@ function CampusChat() {
                 <ChatMessage key={message.id} message={message} pending={pending}
                   onRetry={index === messages.length - 1 ? (text) => void send(text, message.id) : undefined} />
               ))}
-              {pending && <p className="px-1 text-sm font-medium text-[#6945a4]" role="status" aria-live="polite">Campus Assistant is typing…</p>}
+              {pending && <p className="px-1 text-sm font-medium text-[#6945a4]" role="status" aria-live="polite">Campus Assistant is typing...</p>}
             </div>
           )}
         </div>
@@ -158,7 +158,7 @@ function CampusChat() {
           <form onSubmit={submit} className="mx-auto max-w-[44rem]">
             <div className="flex items-end gap-2 rounded-2xl border border-[#d9cde9] bg-white p-2 shadow-[0_5px_20px_#3520520d] focus-within:border-violet-600">
               <label htmlFor="question" className="sr-only">Message the Campus Assistant</label>
-              <textarea ref={input} id="question" rows={2} maxLength={maxQuestionLength} value={question} onChange={(event) => setQuestion(event.target.value)} onKeyDown={handleInputKey} placeholder="Message the Campus Assistant…" className="min-w-0 flex-1 resize-none rounded-xl px-3 py-2 text-base leading-6 text-[#302741] placeholder:text-[#6a5e7a] focus:outline-none" />
+              <textarea ref={input} id="question" rows={2} maxLength={maxQuestionLength} value={question} onChange={(event) => setQuestion(event.target.value)} onKeyDown={handleInputKey} placeholder="Message the Campus Assistant" className="min-w-0 flex-1 resize-none rounded-xl px-3 py-2 text-base leading-6 text-[#302741] placeholder:text-[#6a5e7a] focus:outline-none" />
               <button type="submit" disabled={!question.trim() || pending} className={`min-h-10 rounded-xl bg-[#6137ac] px-4 text-sm font-semibold text-white hover:bg-[#4d2a8d] disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}>
                 Send
               </button>
@@ -169,50 +169,42 @@ function CampusChat() {
   )
 }
 
-function ChatWidget() {
-  const [open, setOpen] = useState(() => window.location.hash === '#chat')
-  const chat = useRef(null)
-  useEffect(() => {
-    const update = () => setOpen(window.location.hash === '#chat')
-    window.addEventListener('hashchange', update)
-    return () => window.removeEventListener('hashchange', update)
-  }, [])
-  useEffect(() => { if (open) chat.current?.focus() }, [open])
-  function close() {
-    setOpen(false)
-    if (window.location.hash === '#chat') history.replaceState(null, '', `${location.pathname}${location.search}`)
-  }
+function ChatPage() {
+  const [chatKey, setChatKey] = useState(0)
   return (
-    <>
-      {open && <section ref={chat} tabIndex={-1} role="dialog" aria-modal="false" aria-labelledby="widget-title" className="chat-widget fixed z-50 flex flex-col overflow-hidden rounded-2xl border border-[#e3d9f1] bg-[#f9f7ff] text-[#261a3f] shadow-2xl">
-        <header className="flex shrink-0 items-center justify-between gap-3 bg-[#24183e] px-4 py-3 text-white">
-          <div><h2 id="widget-title" className="font-bold">DIU Campus Assistant</h2><p className="text-xs text-[#e4d8f3]">Here to help with your questions</p></div>
-          <button type="button" onClick={close} aria-label="Close chat" className="grid size-10 place-items-center rounded-lg text-2xl hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white">×</button>
-        </header>
-        <CampusChat />
-        <div className="shrink-0 border-t border-[#e6dff1] bg-white px-3 py-2 text-xs sm:px-4">
-          <span className="font-semibold">Talk to the Admissions Office: </span>
-          <a className="text-violet-800 underline" href="tel:+8809617901212">+880 9617-901212</a>
-          <span aria-hidden="true"> · </span>
-          <a className="break-all text-violet-800 underline" href="mailto:admission@daffodilvarsity.edu.bd">Email admissions</a>
-          <p className="mt-1 text-[#625773]">Please don’t share passwords, account details, or personal student information. Full conversations are not stored; an unanswered question may be retained without common contact details for admin review. When AI replies are enabled, your message and recent chat context are sent to the configured AI service.</p>
-        </div>
-      </section>}
-      <a href="#chat" aria-label={open ? 'Chat is open' : 'Open DIU campus assistant'} aria-expanded={open} className="fixed right-4 bottom-4 z-40 inline-flex min-h-14 items-center gap-2 rounded-full bg-[#6137ac] px-5 font-bold text-white shadow-xl hover:bg-[#4d2a8d] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-violet-700 sm:right-7 sm:bottom-7">
-        <span aria-hidden="true">{open ? '●' : '✦'}</span>{open ? 'Chat open' : 'Ask DIU'}
-      </a>
-    </>
+    <main className="flex min-h-dvh flex-col bg-[#f9f7ff] text-[#261a3f]">
+      <header className="z-10 flex shrink-0 items-center justify-between gap-3 border-b border-[#e6dff1] bg-white px-4 py-3 sm:px-8">
+        <a href="/" className={`inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-[#4d2e79] hover:bg-[#f5efff] ${focusRing}`}><span aria-hidden="true">←</span> Admissions guide</a>
+        <div className="hidden text-center sm:block"><p className="font-bold">DIU Campus Assistant</p><p className="text-xs text-[#746987]">Admissions, fees, programs, and campus information</p></div>
+        <button type="button" onClick={() => setChatKey((key) => key + 1)} className={`min-h-10 rounded-lg border border-[#d9cde9] px-3 text-sm font-semibold text-[#4d2e79] hover:bg-[#f5efff] ${focusRing}`}>New chat</button>
+      </header>
+      <CampusChat key={chatKey} />
+      <footer className="shrink-0 border-t border-[#e6dff1] bg-white px-4 py-3 text-center text-xs text-[#625773] sm:px-8">
+        <p>Please don’t share passwords, account details, or personal student information. Full conversations are not stored; unanswered question text may be retained for admin review.</p>
+        <p className="mt-1">Talk to Admissions: <a className="font-semibold text-violet-800 underline" href="tel:+8809617901212">+880 9617-901212</a><span aria-hidden="true"> · </span><a className="font-semibold text-violet-800 underline" href="mailto:admission@daffodilvarsity.edu.bd">Email admissions</a></p>
+      </footer>
+    </main>
   )
 }
-
 function App() {
-  const [admin, setAdmin] = useState(() => window.location.hash === '#admin')
+  const [admin, setAdmin] = useState(() => window.location.pathname === '/admin' || window.location.hash === '#admin')
+  const [chat, setChat] = useState(() => window.location.pathname === '/chat')
   useEffect(() => {
-    const update = () => setAdmin(window.location.hash === '#admin')
+    const update = () => {
+      setAdmin(window.location.pathname === '/admin' || window.location.hash === '#admin')
+      setChat(window.location.pathname === '/chat')
+    }
     window.addEventListener('hashchange', update)
-    return () => window.removeEventListener('hashchange', update)
+    window.addEventListener('popstate', update)
+    return () => {
+      window.removeEventListener('hashchange', update)
+      window.removeEventListener('popstate', update)
+    }
   }, [])
-  return admin ? <AdminPanel /> : <><AdmissionsHome /><ChatWidget /></>
+  if (admin) return <AdminPanel />
+  if (chat) return <ChatPage />
+  return <><AdmissionsHome /><a href="/chat" aria-label="Ask Assistant" className={`fixed right-4 bottom-4 z-40 inline-flex min-h-14 items-center gap-2 rounded-full bg-[#6137ac] px-5 font-bold text-white shadow-xl hover:bg-[#4d2a8d] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-violet-700 sm:right-7 sm:bottom-7 ${focusRing}`}><span aria-hidden="true">✦</span>Ask Assistant</a></>
 }
 
 createRoot(document.getElementById('root')).render(<App />)
+

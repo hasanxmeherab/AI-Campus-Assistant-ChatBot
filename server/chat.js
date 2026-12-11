@@ -175,8 +175,8 @@ export async function answerQuestion(database, question, history = []) {
       const turn = await continueConversation(question, history, signal)
       if (turn.kind === 'general') return { answer: turn.answer, sources: [] }
       searchQuestion = turn.question
-    } catch (error) {
-      useFallback(error)
+    } catch {
+      useFallback()
     }
   }
 
@@ -215,8 +215,8 @@ export async function answerQuestion(database, question, history = []) {
           sources: result.citations.map(({ passage, excerpt }) => citePassage(passage, excerpt)),
         }
       }
-    } catch (error) {
-      useFallback(error)
+    } catch {
+      useFallback()
     }
   }
 

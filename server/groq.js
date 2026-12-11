@@ -26,7 +26,7 @@ async function generate({ input, instructions, schema }, signal) {
       { role: 'system', content: instructions },
       { role: 'user', content: input },
     ],
-    max_tokens: 2048,
+    max_completion_tokens: 2048,
     response_format: {
       type: 'json_schema',
       json_schema: { name: 'diu_answer', strict: true, schema },

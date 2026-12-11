@@ -143,6 +143,7 @@ app.use('/api', (_request, response) => {
   response.status(404).json({ error: 'API route not found.' })
 })
 app.use(express.static(clientDirectory))
+app.get(['/admin', '/chat'], (_request, response) => response.sendFile(fileURLToPath(new URL('../client/dist/index.html', import.meta.url))))
 
 const host = '127.0.0.1'
 const server = createServer(app)

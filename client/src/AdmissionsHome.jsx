@@ -66,7 +66,7 @@ function FaqSection() {
             <span className={`${iconTile} bg-[#eee8ff] text-[#5832ab]`}><Icon name="chat" /></span>
             <h3 className={`mt-4 ${subheading}`}>Need more help?</h3>
             <p className={`mt-2 ${muted}`}>Ask the campus assistant or talk to an admissions counselor.</p>
-            <a href="#chat" className={`mt-2 block ${textLink}`}>Open campus assistant</a>
+            <a href="/chat" className={`mt-2 block ${textLink}`}>Open campus assistant</a>
             <a href="#contact" className={`mt-2 block ${textLink}`}>Contact admissions</a>
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function AdmissionsHome() {
             <a className={navLink} href="#faq">FAQs</a>
             <a className={navLink} href="#contact">Contact</a>
           </nav>
-          <a className={`${purpleButton} min-h-11! px-3.5!`} href="#chat"><Icon name="chat" /> Ask Assistant</a>
+          <a className={`${purpleButton} min-h-11! px-3.5!`} href="/chat"><Icon name="chat" /> Ask Assistant</a>
         </div>
       </header>
 

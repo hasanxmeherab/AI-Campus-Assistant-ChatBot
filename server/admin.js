@@ -1,7 +1,7 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { Router } from 'express'
 import { ObjectId } from 'mongodb'
-import { adminPassword } from './config.js'
+import { adminPassword, adminUsername } from './config.js'
 
 const sessions = new Map()
 const cookieName = 'diu_admin_session'
@@ -31,6 +31,13 @@ function validPassword(candidate) {
   if (!adminPassword || typeof candidate !== 'string') return false
   const expected = Buffer.from(adminPassword)
   const supplied = Buffer.from(candidate)
+  return expected.length === supplied.length && timingSafeEqual(expected, supplied)
+}
+
+function validUsername(candidate) {
+  if (typeof candidate !== 'string') return false
+  const expected = Buffer.from(adminUsername)
+  const supplied = Buffer.from(candidate.trim())
   return expected.length === supplied.length && timingSafeEqual(expected, supplied)
 }
 
@@ -79,7 +86,7 @@ export function createAdminRouter(database) {
       return response.status(429).json({ error: 'Too many sign-in attempts. Please wait and try again.' })
     }
     attempt.count += 1
-    if (!validPassword(request.body?.password)) return response.status(401).json({ error: 'The password is incorrect.' })
+    if (!validUsername(request.body?.username) || !validPassword(request.body?.password)) return response.status(401).json({ error: 'The username or password is incorrect.' })
     loginAttempts.delete(ip)
     const token = randomBytes(32).toString('base64url')
     sessions.set(token, Date.now() + sessionDuration)
