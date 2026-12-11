@@ -1,3 +1,4 @@
+
 function text(value) {
   if (typeof value !== 'string' || !value.trim()) throw new Error('Expected a nonempty text field.')
   return value.trim()
@@ -11,7 +12,12 @@ function url(value) {
 }
 
 function passage(section, content, entries) {
-  return { section: text(section), text: text(content), urls: [...new Set(entries.map(({ source_url }) => url(source_url)))] }
+  const urls = [...new Set(entries.map(({ source_url }) => source_url).filter((value) => typeof value === 'string').map(url))]
+  const tracked = entries.find((entry) => Object.hasOwn(entry, 'verified_at') || Object.hasOwn(entry, 'valid_until'))
+  return {
+    section: text(section), text: text(content), urls,
+    ...(tracked ? normalizeFreshness({ ...tracked, source_url: tracked.source_url ?? urls[0] ?? null }) : {}),
+  }
 }
 
 function numberOrUnverified(value) {
@@ -76,7 +82,10 @@ export function knowledgePassages(data) {
     passage(`Campus services / ${text(item.service)}`, `${item.service}: ${text(item.details).replace(/\.?$/, '.')}`, [item]),
   )
   const contacts = rows(data, 'contacts_partial').map((item) =>
-    passage(`Contact email / ${text(item.office)}`, `You can email DIU’s ${item.office} at ${text(item.email)}.`, [item]),
+    passage(`Contact / ${text(item.office)}`, [
+      item.phone ? `DIU’s ${item.office} phone number is ${text(item.phone)}.` : null,
+      item.email ? `You can email DIU’s ${item.office} at ${text(item.email)}.` : null,
+    ].filter(Boolean).join(' '), [item]),
   )
   const notes = rows(data, 'notes').map((item) =>
     passage(text(item.topic), `${item.topic}: ${text(item.detail)}`, [item]),
@@ -91,3 +100,30 @@ export function knowledgePassages(data) {
 
   return { passages: [overview, ...departments, ...programs, ...fees, ...waivers, ...services, ...contacts, ...notes, ...portals], references }
 }
+
+export function contactPassages(data) {
+  if (!data || typeof data.university !== 'string' || !data.phones || !data.emails || !data.address || !data.contact_page_url) {
+    throw new Error('Expected a DIU contact file with phones, emails, address, and contact_page_url.')
+  }
+  const source = [{ source_url: url(data.contact_page_url) }]
+  const passages = []
+  const admissionDetails = [
+    data.phones.international_admission_helpline && `International admission helpline: ${text(data.phones.international_admission_helpline)}.`,
+    data.phones.admission_helpline && `Admission helpline (local dialing): ${text(data.phones.admission_helpline)}.`,
+    data.emails.admission && `Admission email: ${text(data.emails.admission)}.`,
+    data.emails.international_admission && `International admission email: ${text(data.emails.international_admission)}.`,
+  ].filter(Boolean)
+  if (admissionDetails.length) passages.push(passage('Contact / Admission Office', admissionDetails.join(' '), source))
+
+  const generalDetails = [
+    data.phones.telephone && `DIU main telephone: ${text(data.phones.telephone)}.`,
+    data.phones.fax && `DIU fax: ${text(data.phones.fax)}.`,
+    data.emails.general_info && `General information email: ${text(data.emails.general_info)}.`,
+  ].filter(Boolean)
+  if (generalDetails.length) passages.push(passage('Contact / General University', generalDetails.join(' '), source))
+
+  if (data.address.full_address) passages.push(passage('University address', `DIU address: ${text(data.address.full_address)}.`, source))
+  return passages
+}
+import { normalizeFreshness } from './freshness.js'
+

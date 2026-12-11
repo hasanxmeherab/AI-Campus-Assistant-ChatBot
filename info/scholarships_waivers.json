@@ -17,7 +17,7 @@
       "Internship"
     ],
     "stacking": "Normally highest single waiver only; named funds may have separate eligibility",
-    "english_I_II_minimum_grade": 3.0,
+    "english_I_II_minimum_grade": 3,
     "credit_rules_note": "Detailed policy uses trimester/bi-semester thresholds; financial aid portal gives generic 12 undergraduate/9 postgraduate and possible relaxation. Confirm exceptions. Specific rules take precedence provisionally.",
     "source_urls": [
       "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
@@ -32,7 +32,10 @@
       "General credit thresholds used for entry merit records; not repeated in specific merit tables."
     ],
     "null_meaning": "Not specified or not verified; never infer zero or eligibility.",
-    "chatbot_instruction": "Use only verified applicable rules; ask intake and program; do not present historic or incomplete records as current offers. Refer conflicts to DIU waiver office."
+    "chatbot_instruction": "Use only verified applicable rules; ask intake and program; do not present historic or incomplete records as current offers. Refer conflicts to DIU waiver office.",
+    "verified_at": "2026-11-28",
+    "valid_until": null,
+    "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
   },
   "waivers": [
     {
@@ -66,9 +69,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_general_2",
@@ -101,9 +110,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_general_3",
@@ -136,9 +151,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_general_4",
@@ -171,9 +192,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_general_5",
@@ -206,9 +233,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_general_6",
@@ -241,9 +274,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_hss_1",
@@ -276,9 +315,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_hss_2",
@@ -311,9 +356,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_hss_3",
@@ -346,9 +397,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_hss_4",
@@ -381,9 +438,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_hss_5",
@@ -416,9 +479,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_hss_6",
@@ -451,9 +520,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_cse_swe_1",
@@ -489,9 +564,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_cse_swe_2",
@@ -527,9 +608,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_cse_swe_3",
@@ -565,9 +652,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_cse_swe_4",
@@ -603,9 +696,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_pharm_law_1",
@@ -641,9 +740,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_pharm_law_2",
@@ -679,9 +784,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "merit_pharm_law_3",
@@ -717,9 +828,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "em_general_1",
@@ -752,9 +869,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "em_general_2",
@@ -787,9 +910,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "em_general_3",
@@ -822,9 +951,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "em_general_4",
@@ -857,9 +992,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "em_general_5",
@@ -892,9 +1033,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "em_special_1",
@@ -932,9 +1079,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "em_special_2",
@@ -972,9 +1125,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "em_special_3",
@@ -1012,9 +1171,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "em_special_4",
@@ -1052,9 +1217,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2026 onward (later intake not independently confirmed)",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "sgpa_general_1",
@@ -1085,9 +1256,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "sgpa_general_2",
@@ -1118,9 +1295,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "sgpa_general_3",
@@ -1151,9 +1334,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "sgpa_general_4",
@@ -1184,9 +1373,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "sgpa_hss_1",
@@ -1217,9 +1412,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "sgpa_hss_2",
@@ -1250,9 +1451,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "sgpa_hss_3",
@@ -1283,9 +1490,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "sgpa_hss_4",
@@ -1316,9 +1529,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "sgpa_hss_5",
@@ -1349,9 +1568,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "female_general",
@@ -1384,9 +1609,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "female_hss",
@@ -1419,9 +1650,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "female_pg",
@@ -1454,9 +1691,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "employee",
@@ -1497,9 +1740,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "Employee must have completed one year; employee credit restriction waived; two years service after degree or repay half the benefit; resignation ends benefit."
+      "notes": "Employee must have completed one year; employee credit restriction waived; two years service after degree or repay half the benefit; resignation ends benefit.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "alumni_relative",
@@ -1539,9 +1788,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "alumni_spouse",
@@ -1581,9 +1836,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "sibling_spouse",
@@ -1622,9 +1883,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "Ends when either graduates or drops out."
+      "notes": "Ends when either graduates or drops out.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "current_student_child",
@@ -1657,9 +1924,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "Both must register in same semester."
+      "notes": "Both must register in same semester.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "ethnic",
@@ -1698,9 +1971,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "disability",
@@ -1739,9 +2018,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "dic",
@@ -1774,9 +2059,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "dic_improved",
@@ -1809,9 +2100,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "dpi_bsdi",
@@ -1844,9 +2141,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "dti",
@@ -1879,9 +2182,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "dipti_lower",
@@ -1914,9 +2223,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "dipti_higher",
@@ -1949,9 +2264,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "diploma_1",
@@ -1984,9 +2305,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "diploma_2",
@@ -2019,9 +2346,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "diploma_3",
@@ -2054,9 +2387,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "diploma_4",
@@ -2089,9 +2428,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "diploma_5",
@@ -2124,9 +2469,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "masters_diu_1",
@@ -2159,9 +2510,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "masters_diu_2",
@@ -2194,9 +2551,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "masters_diu_3",
@@ -2229,9 +2592,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "masters_public_1",
@@ -2264,9 +2633,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "masters_public_2",
@@ -2299,9 +2674,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "masters_public_3",
@@ -2334,9 +2715,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "masters_public_4",
@@ -2369,9 +2756,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "masters_intl_1",
@@ -2405,9 +2798,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "masters_intl_2",
@@ -2441,9 +2840,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "group_1",
@@ -2477,9 +2882,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "group_2",
@@ -2513,9 +2924,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "group_3",
@@ -2549,9 +2966,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "player_1",
@@ -2585,9 +3008,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2024 onward per policy",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "General policy also states 3.00 SGPA for sports; confirm conflict with specific table."
+      "notes": "General policy also states 3.00 SGPA for sports; confirm conflict with specific table.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "player_2",
@@ -2624,9 +3053,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2024 onward per policy",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "General policy also states 3.00 SGPA for sports; confirm conflict with specific table."
+      "notes": "General policy also states 3.00 SGPA for sports; confirm conflict with specific table.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "player_3",
@@ -2663,9 +3098,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2024 onward per policy",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "General policy also states 3.00 SGPA for sports; confirm conflict with specific table."
+      "notes": "General policy also states 3.00 SGPA for sports; confirm conflict with specific table.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "player_4",
@@ -2702,9 +3143,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2024 onward per policy",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "General policy also states 3.00 SGPA for sports; confirm conflict with specific table."
+      "notes": "General policy also states 3.00 SGPA for sports; confirm conflict with specific table.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "player_5",
@@ -2744,9 +3191,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": "Spring 2024 onward per policy",
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "General policy also states 3.00 SGPA for sports; confirm conflict with specific table."
+      "notes": "General policy also states 3.00 SGPA for sports; confirm conflict with specific table.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "first_batch",
@@ -2776,9 +3229,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "dual_1",
@@ -2808,9 +3267,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "Use DIU second-degree bands"
+      "notes": "Use DIU second-degree bands",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "dual_2",
@@ -2840,9 +3305,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "Use bachelor-result based waiver"
+      "notes": "Use bachelor-result based waiver",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "dual_3",
@@ -2872,9 +3343,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "dual_4",
@@ -2904,9 +3381,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "Policy CGPA wording ambiguous; confirm second-degree benefit"
+      "notes": "Policy CGPA wording ambiguous; confirm second-degree benefit",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "need",
@@ -2938,9 +3421,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "freedom",
@@ -2972,9 +3461,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "chairman",
@@ -3000,9 +3495,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "mofiz",
@@ -3028,9 +3529,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "One-time award"
+      "notes": "One-time award",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "delwar",
@@ -3056,9 +3563,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "conflicting_sources"
+        "status": "conflicting_sources",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": "Policy and dedicated portal conflict on existing waiver threshold and timing of hardship; consult https://financialaid.daffodilvarsity.edu.bd/diu_dhcs/?app=home&cmd=Eligibility"
+      "notes": "Policy and dedicated portal conflict on existing waiver threshold and timing of hardship; consult https://financialaid.daffodilvarsity.edu.bd/diu_dhcs/?app=home&cmd=Eligibility",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "lutfar",
@@ -3086,9 +3599,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "razia",
@@ -3116,9 +3635,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "hafez",
@@ -3146,9 +3671,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "ahmad",
@@ -3176,9 +3707,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "csr",
@@ -3206,9 +3743,15 @@
         "official_policy_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "policy_listed"
+        "status": "policy_listed",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://webbackend.daffodilvarsity.edu.bd/images/download/waiver-policy2025.pdf"
     },
     {
       "id": "poor_merit",
@@ -3234,9 +3777,15 @@
         "official_policy_url": "https://daffodilvarsity.edu.bd/scholarship",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "listed_details_unverified"
+        "status": "listed_details_unverified",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://daffodilvarsity.edu.bd/scholarship"
       },
-      "notes": "Current availability and detailed rules not verified."
+      "notes": "Current availability and detailed rules not verified.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/scholarship"
     },
     {
       "id": "injured_2024",
@@ -3262,9 +3811,15 @@
         "official_policy_url": "https://daffodilvarsity.edu.bd/scholarship",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "listed_details_unverified"
+        "status": "listed_details_unverified",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://daffodilvarsity.edu.bd/scholarship"
       },
-      "notes": "Current availability and detailed rules not verified."
+      "notes": "Current availability and detailed rules not verified.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/scholarship"
     },
     {
       "id": "movement_2024",
@@ -3290,9 +3845,15 @@
         "official_policy_url": "https://daffodilvarsity.edu.bd/scholarship",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "listed_details_unverified"
+        "status": "listed_details_unverified",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://daffodilvarsity.edu.bd/scholarship"
       },
-      "notes": "Current availability and detailed rules not verified."
+      "notes": "Current availability and detailed rules not verified.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/scholarship"
     },
     {
       "id": "covid",
@@ -3318,9 +3879,15 @@
         "official_policy_url": "https://daffodilvarsity.edu.bd/scholarship",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "listed_details_unverified"
+        "status": "listed_details_unverified",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://daffodilvarsity.edu.bd/scholarship"
       },
-      "notes": "Current availability and detailed rules not verified."
+      "notes": "Current availability and detailed rules not verified.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/scholarship"
     },
     {
       "id": "media",
@@ -3346,9 +3913,15 @@
         "official_policy_url": "https://daffodilvarsity.edu.bd/scholarship",
         "applicable_intake": null,
         "date_checked": "2026-11-28",
-        "status": "listed_details_unverified"
+        "status": "listed_details_unverified",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://daffodilvarsity.edu.bd/scholarship"
       },
-      "notes": "Current availability and detailed rules not verified."
+      "notes": "Current availability and detailed rules not verified.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/scholarship"
     },
     {
       "id": "talent_1",
@@ -3382,9 +3955,15 @@
         "official_policy_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home",
         "applicable_intake": "Historical: SSC 2017 and HSC 2019",
         "date_checked": "2026-11-28",
-        "status": "historical_not_current"
+        "status": "historical_not_current",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home"
       },
-      "notes": "Annual renewal; no transfer students; two consecutive semesters below 3.50 cancel award; no stacking."
+      "notes": "Annual renewal; no transfer students; two consecutive semesters below 3.50 cancel award; no stacking.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home"
     },
     {
       "id": "talent_2",
@@ -3418,9 +3997,15 @@
         "official_policy_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home",
         "applicable_intake": "Historical: SSC 2017 and HSC 2019",
         "date_checked": "2026-11-28",
-        "status": "historical_not_current"
+        "status": "historical_not_current",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home"
       },
-      "notes": "Annual renewal; no transfer students; two consecutive semesters below 3.50 cancel award; no stacking."
+      "notes": "Annual renewal; no transfer students; two consecutive semesters below 3.50 cancel award; no stacking.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home"
     },
     {
       "id": "talent_3",
@@ -3454,9 +4039,15 @@
         "official_policy_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home",
         "applicable_intake": "Historical: SSC 2017 and HSC 2019",
         "date_checked": "2026-11-28",
-        "status": "historical_not_current"
+        "status": "historical_not_current",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home"
       },
-      "notes": "Annual renewal; no transfer students; two consecutive semesters below 3.50 cancel award; no stacking."
+      "notes": "Annual renewal; no transfer students; two consecutive semesters below 3.50 cancel award; no stacking.",
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home"
     },
     {
       "id": "talent_intl_1",
@@ -3485,9 +4076,15 @@
         "official_policy_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home",
         "applicable_intake": "Historical page; current intake unverified",
         "date_checked": "2026-11-28",
-        "status": "historical_not_current"
+        "status": "historical_not_current",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home"
     },
     {
       "id": "talent_intl_2",
@@ -3516,9 +4113,15 @@
         "official_policy_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home",
         "applicable_intake": "Historical page; current intake unverified",
         "date_checked": "2026-11-28",
-        "status": "historical_not_current"
+        "status": "historical_not_current",
+        "verified_at": "2026-11-28",
+        "valid_until": null,
+        "source_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home"
       },
-      "notes": null
+      "notes": null,
+      "verified_at": "2026-11-28",
+      "valid_until": null,
+      "source_url": "https://talenthunt.daffodilvarsity.edu.bd/index.php?app=home"
     }
   ]
 }

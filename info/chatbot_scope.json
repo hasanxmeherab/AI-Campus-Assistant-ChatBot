@@ -9,7 +9,10 @@
     },
     "programs_and_degrees": {
       "status": "partial",
-      "coverage": "34 undergraduate entries in a partial list. Postgraduate program coverage is not established by the current program list."
+      "coverage": "34 undergraduate entries in a partial list. Postgraduate program coverage is not established by the current program list.",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/programs"
     },
     "faculty_members": {
       "status": "not_available",
@@ -17,19 +20,31 @@
     },
     "public_tuition_and_fees": {
       "status": "partial_unverified",
-      "coverage": "34 undergraduate fee entries. Eight entries have only a total; the claimed Spring 2027 session and figures are not confirmed. Individual lab, library, registration, and exam fees are not itemized."
+      "coverage": "34 undergraduate fee entries. Eight entries have only a total; the claimed Spring 2027 session and figures are not confirmed. Individual lab, library, registration, and exam fees are not itemized.",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/tuition-fees"
     },
     "scholarships_and_waivers": {
       "status": "partial",
-      "coverage": "100 records plus general policy notes; some records are historical, conflicting, or not verified for a current intake."
+      "coverage": "100 records plus general policy notes; some records are historical, conflicting, or not verified for a current intake.",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/scholarship"
     },
     "admission_dates_and_exam_schedule": {
       "status": "partial_unconfirmed",
-      "coverage": "Some indexed date information exists, but no current admission cycle is confirmed. Treat deadlines and exam dates as needing official confirmation."
+      "coverage": "Some indexed date information exists, but no current admission cycle is confirmed. Treat deadlines and exam dates as needing official confirmation.",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     "admission_requirements": {
       "status": "partial",
-      "coverage": "18 program requirement records and 19 explicitly unverified program records; international criteria and the current admission cycle are not confirmed."
+      "coverage": "18 program requirement records and 19 explicitly unverified program records; international criteria and the current admission cycle are not confirmed.",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     "admission_process_and_documents": {
       "status": "partial",

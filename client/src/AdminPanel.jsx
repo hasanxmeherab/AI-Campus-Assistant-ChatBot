@@ -28,6 +28,7 @@ export default function AdminPanel() {
   const [section, setSection] = useState('')
   const [text, setText] = useState('')
   const [tuition, setTuition] = useState(null)
+  const [freshness, setFreshness] = useState({ verified_at: '', valid_until: '', source_url: '' })
   const [editing, setEditing] = useState(null)
   const [filter, setFilter] = useState('')
   const [notice, setNotice] = useState('')
@@ -67,18 +68,19 @@ export default function AdminPanel() {
   function startEdit(record) {
     setEditing(record.id); setSection(record.section); setText(record.text)
     setTuition(record.tuition ? Object.fromEntries(['total_cost', 'admission_payment', 'average_semester_fee', 'tuition_fee', 'other_fees_calculated', 'credits', 'duration_years'].map((key) => [key, record.tuition[key] ?? ''])) : null)
+    setFreshness({ verified_at: record.verified_at || '', valid_until: record.valid_until || '', source_url: record.source_url || '' })
     setCategory(categories.find((item) => record.section.toLowerCase().includes(item.toLowerCase())) || 'Other')
     window.scrollTo(0, 0)
   }
 
-  function resetForm() { setEditing(null); setSection(''); setText(''); setTuition(null); setCategory('Department') }
+  function resetForm() { setEditing(null); setSection(''); setText(''); setTuition(null); setFreshness({ verified_at: '', valid_until: '', source_url: '' }); setCategory('Department') }
 
   async function save(event) {
     event.preventDefault(); setBusy(true); setNotice('')
     const nextSection = section.trim().toLowerCase().startsWith(category.toLowerCase()) ? section.trim() : `${category}: ${section.trim()}`
     try {
       await adminRequest(editing ? `/content/${encodeURIComponent(editing)}` : '/content', {
-        method: editing ? 'PUT' : 'POST', body: JSON.stringify({ section: nextSection, text, ...(tuition ? { tuition: Object.fromEntries(Object.entries(tuition).map(([key, value]) => [key, value === '' ? null : Number(value)])) } : {}) }),
+        method: editing ? 'PUT' : 'POST', body: JSON.stringify({ section: nextSection, text, verified_at: freshness.verified_at || null, valid_until: freshness.valid_until || null, source_url: freshness.source_url || null, ...(tuition ? { tuition: Object.fromEntries(Object.entries(tuition).map(([key, value]) => [key, value === '' ? null : Number(value)])) } : {}) }),
       })
       await loadContent(); resetForm(); setNotice(editing ? 'Entry updated.' : 'Entry added to the searchable knowledge base.')
     } catch (error) { setNotice(error.message) } finally { setBusy(false) }
@@ -127,6 +129,7 @@ export default function AdminPanel() {
               <input id="entry-section" className={field} maxLength={160} value={section} onChange={(event) => setSection(event.target.value)} required />
               <label className="mt-4 block text-sm font-semibold" htmlFor="entry-text">Answer content</label>
               <textarea id="entry-text" className={`${field} min-h-40`} maxLength={8000} value={text} onChange={(event) => setText(event.target.value)} required />
+              <fieldset className="mt-5 rounded-xl border border-[#e7dff2] p-3"><legend className="px-1 text-sm font-bold">Source and freshness</legend><div className="grid gap-3 sm:grid-cols-2"><label className="text-xs font-semibold">Verified on<input className={field} type="date" value={freshness.verified_at} onChange={(event) => setFreshness((value) => ({ ...value, verified_at: event.target.value }))} /></label><label className="text-xs font-semibold">Valid until<input className={field} type="date" value={freshness.valid_until} onChange={(event) => setFreshness((value) => ({ ...value, valid_until: event.target.value }))} /></label><label className="text-xs font-semibold sm:col-span-2">Official source URL<input className={field} type="url" placeholder="https://..." value={freshness.source_url} onChange={(event) => setFreshness((value) => ({ ...value, source_url: event.target.value }))} /></label></div><p className="mt-2 text-xs text-[#625773]">Leave verification dates empty when they are unknown. Unverified time-sensitive answers will carry a freshness warning.</p></fieldset>
               {tuition && <fieldset className="mt-5 rounded-xl border border-violet-200 p-3"><legend className="px-1 text-sm font-bold">Structured tuition values (BDT unless stated)</legend><p className="mb-3 text-xs text-[#625773]">These values drive program fee answers. Updating them here changes those answers immediately.</p><div className="grid gap-3 sm:grid-cols-2">{[
                 ['total_cost', 'Total program cost'], ['admission_payment', 'Admission payment'], ['average_semester_fee', 'Average semester fee'], ['tuition_fee', 'Tuition fee'], ['other_fees_calculated', 'Other fees (calculated)'], ['credits', 'Credit hours'], ['duration_years', 'Duration (years)'],
               ].map(([key, label]) => <label key={key} className="text-xs font-semibold">{label}<input className={field} type="number" min="0" step="any" value={tuition[key]} onChange={(event) => setTuition((current) => ({ ...current, [key]: event.target.value }))} /></label>)}</div></fieldset>}
@@ -138,7 +141,7 @@ export default function AdminPanel() {
               <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-lg font-bold">Knowledge entries</h2><p className="text-sm text-[#625773]">{records.length} searchable records</p></div><label className="text-sm font-semibold">Filter entries<input className={`${field} mt-1`} placeholder="Search title or content" value={filter} onChange={(event) => setFilter(event.target.value)} /></label></div>
               <ul className="mt-4 max-h-[70dvh] divide-y overflow-y-auto">
                 {records.filter((record) => `${record.section} ${record.text} ${record.source}`.toLowerCase().includes(filter.toLowerCase())).map((record) => <li className="py-4" key={record.id}>
-                  <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h3 className="font-bold">{record.section}</h3><p className="mt-0.5 text-xs text-[#746987]">{record.source}</p><p className="mt-2 line-clamp-4 whitespace-pre-wrap break-words text-sm text-[#50465d]">{record.text}</p></div>
+                  <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h3 className="font-bold">{record.section}</h3><p className="mt-0.5 text-xs text-[#746987]">{record.source}</p><p className="mt-1 text-xs text-[#746987]">Verified: {record.verified_at || 'unknown'} · Valid until: {record.valid_until || 'unknown'}{record.source_url && <> · <a className="text-violet-800 underline" href={record.source_url} target="_blank" rel="noreferrer">Source</a></>}</p><p className="mt-2 line-clamp-4 whitespace-pre-wrap break-words text-sm text-[#50465d]">{record.text}</p></div>
                     <div className="flex shrink-0 gap-2"><button type="button" className="rounded-md px-2 py-1 text-sm font-semibold text-violet-800 hover:bg-violet-50" onClick={() => startEdit(record)}>Edit</button><button type="button" className="rounded-md px-2 py-1 text-sm font-semibold text-red-700 hover:bg-red-50" onClick={() => void remove(record)}>Delete</button></div>
                   </div>
                 </li>)}

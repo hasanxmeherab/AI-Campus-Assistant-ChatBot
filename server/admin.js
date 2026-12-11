@@ -2,6 +2,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { Router } from 'express'
 import { ObjectId } from 'mongodb'
 import { adminPassword, adminUsername } from './config.js'
+import { normalizeFreshness } from './freshness.js'
 
 const sessions = new Map()
 const cookieName = 'diu_admin_session'
@@ -57,7 +58,7 @@ function csvCell(value) {
 
 const tuitionEditFields = ['total_cost', 'admission_payment', 'average_semester_fee', 'tuition_fee', 'other_fees_calculated', 'credits', 'duration_years']
 
-export function applyAdminPassageEdit(passage, section, text, tuitionUpdate) {
+export function applyAdminPassageEdit(passage, section, text, tuitionUpdate, freshnessUpdate) {
   const updated = { ...passage, section, text }
   if (passage.tuition) {
     if (!tuitionUpdate || tuitionEditFields.some((field) =>
@@ -67,7 +68,16 @@ export function applyAdminPassageEdit(passage, section, text, tuitionUpdate) {
     }
     updated.tuition = { ...passage.tuition, ...Object.fromEntries(tuitionEditFields.map((field) => [field, tuitionUpdate[field]])) }
   }
+  if (freshnessUpdate) Object.assign(updated, normalizeFreshness(freshnessUpdate))
   return updated
+}
+
+function requestFreshness(body) {
+  return normalizeFreshness({
+    verified_at: body.verified_at ?? null,
+    valid_until: body.valid_until ?? null,
+    source_url: body.source_url || null,
+  })
 }
 
 export function createAdminRouter(database) {
@@ -131,6 +141,9 @@ export function createAdminRouter(database) {
         text: passage.text || '',
         tuition: passage.tuition || null,
         textOnlyForStructuredAnswers: Boolean(passage.admission || passage.waiver),
+        verified_at: passage.verified_at ?? null,
+        valid_until: passage.valid_until ?? null,
+        source_url: passage.source_url ?? passage.urls?.[0] ?? null,
         updatedAt: source.adminUpdatedAt || source.importedAt || null,
       })))
       records.push(...customRecords.map((record) => ({
@@ -138,6 +151,9 @@ export function createAdminRouter(database) {
         source: 'Admin entry',
         section: record.section,
         text: record.text,
+        verified_at: record.verified_at ?? null,
+        valid_until: record.valid_until ?? null,
+        source_url: record.source_url ?? null,
         updatedAt: record.updatedAt,
       })))
       response.json({ records })
@@ -149,7 +165,8 @@ export function createAdminRouter(database) {
     const text = typeof request.body?.text === 'string' ? request.body.text.trim() : ''
     if (!section || section.length > 160 || !text || text.length > 8000) return response.status(400).json({ error: 'Enter a category (up to 160 characters) and content (up to 8,000 characters).' })
     try {
-      const result = await custom.insertOne({ section, text, createdAt: new Date(), updatedAt: new Date() })
+      const freshness = requestFreshness(request.body)
+      const result = await custom.insertOne({ section, text, ...freshness, createdAt: new Date(), updatedAt: new Date() })
       response.status(201).json({ id: `custom:${result.insertedId}`, section, text })
     } catch (error) { next(error) }
   })
@@ -159,10 +176,11 @@ export function createAdminRouter(database) {
     const text = typeof request.body?.text === 'string' ? request.body.text.trim() : ''
     if (!section || section.length > 160 || !text || text.length > 8000) return response.status(400).json({ error: 'Enter a category (up to 160 characters) and content (up to 8,000 characters).' })
     try {
+      const freshness = requestFreshness(request.body)
       const [kind, ...parts] = request.params.id.split(':')
       if (kind === 'custom') {
         if (!ObjectId.isValid(parts[0])) return response.status(400).json({ error: 'Invalid record.' })
-        const result = await custom.updateOne({ _id: new ObjectId(parts[0]) }, { $set: { section, text, updatedAt: new Date() } })
+        const result = await custom.updateOne({ _id: new ObjectId(parts[0]) }, { $set: { section, text, ...freshness, updatedAt: new Date() } })
         if (!result.matchedCount) return response.status(404).json({ error: 'Record not found.' })
       } else if (kind === 'source' && parts.length >= 2 && /^\d+$/.test(parts.at(-1))) {
         const index = Number(parts.pop())
@@ -170,7 +188,7 @@ export function createAdminRouter(database) {
         const source = await knowledge.findOne({ _id: sourceId })
         if (!source?.passages?.[index]) return response.status(404).json({ error: 'Record not found.' })
         try {
-          source.passages[index] = applyAdminPassageEdit(source.passages[index], section, text, request.body?.tuition)
+          source.passages[index] = applyAdminPassageEdit(source.passages[index], section, text, request.body?.tuition, freshness)
         } catch (error) {
           return response.status(400).json({ error: error.message })
         }

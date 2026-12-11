@@ -25,7 +25,10 @@
       "total_cost": 851550,
       "other_fees_calculated": 222900,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FBE",
@@ -37,7 +40,10 @@
       "total_cost": 813100,
       "other_fees_calculated": 227200,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FBE",
@@ -49,7 +55,10 @@
       "total_cost": 813100,
       "other_fees_calculated": 227200,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FBE",
@@ -61,7 +70,10 @@
       "total_cost": 813100,
       "other_fees_calculated": 227200,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FBE",
@@ -73,7 +85,10 @@
       "total_cost": 813100,
       "other_fees_calculated": 227200,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FBE",
@@ -85,7 +100,10 @@
       "total_cost": 761100,
       "other_fees_calculated": 215000,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FBE",
@@ -97,7 +115,10 @@
       "total_cost": 798600,
       "other_fees_calculated": 247000,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FBE",
@@ -109,7 +130,10 @@
       "total_cost": 781500,
       "other_fees_calculated": 367350,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FSIT",
@@ -121,7 +145,10 @@
       "total_cost": 1080800,
       "other_fees_calculated": 251000,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FSIT",
@@ -133,7 +160,10 @@
       "total_cost": 952500,
       "other_fees_calculated": 243000,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FSIT",
@@ -145,7 +175,10 @@
       "total_cost": 962900,
       "other_fees_calculated": 243000,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FSIT",
@@ -157,7 +190,10 @@
       "total_cost": 964900,
       "other_fees_calculated": 243000,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FSIT",
@@ -169,7 +205,10 @@
       "total_cost": 964900,
       "other_fees_calculated": 243000,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FSIT",
@@ -181,7 +220,10 @@
       "total_cost": 795500,
       "other_fees_calculated": 243200,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FSIT",
@@ -193,7 +235,10 @@
       "total_cost": 755600,
       "other_fees_calculated": 248700,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FSIT",
@@ -205,7 +250,10 @@
       "total_cost": 807800,
       "other_fees_calculated": null,
       "duration_years": 4,
-      "status": "Partial - unverified total"
+      "status": "Partial - unverified total",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FSIT",
@@ -217,7 +265,10 @@
       "total_cost": 958450,
       "other_fees_calculated": 260500,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FSIT",
@@ -229,7 +280,10 @@
       "total_cost": 1073600,
       "other_fees_calculated": 246200,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FE",
@@ -241,7 +295,10 @@
       "total_cost": 752000,
       "other_fees_calculated": 236000,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FE",
@@ -253,7 +310,10 @@
       "total_cost": 891200,
       "other_fees_calculated": null,
       "duration_years": 4,
-      "status": "Partial - unverified total"
+      "status": "Partial - unverified total",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FE",
@@ -265,7 +325,10 @@
       "total_cost": 950200,
       "other_fees_calculated": 260500,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FE",
@@ -277,7 +340,10 @@
       "total_cost": 1055600,
       "other_fees_calculated": 294500,
       "duration_years": 5,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FE",
@@ -289,7 +355,10 @@
       "total_cost": 934875,
       "other_fees_calculated": 254125,
       "duration_years": 4,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FHSS",
@@ -301,7 +370,10 @@
       "total_cost": 797000,
       "other_fees_calculated": null,
       "duration_years": null,
-      "status": "Partial - unverified total"
+      "status": "Partial - unverified total",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FHSS",
@@ -313,7 +385,10 @@
       "total_cost": 1085000,
       "other_fees_calculated": null,
       "duration_years": null,
-      "status": "Partial - unverified total"
+      "status": "Partial - unverified total",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FHSS",
@@ -325,7 +400,10 @@
       "total_cost": 710800,
       "other_fees_calculated": 242000,
       "duration_years": null,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FHLS",
@@ -337,7 +415,10 @@
       "total_cost": 758500,
       "other_fees_calculated": null,
       "duration_years": null,
-      "status": "Partial - unverified total"
+      "status": "Partial - unverified total",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FHLS",
@@ -349,7 +430,10 @@
       "total_cost": 1250650,
       "other_fees_calculated": 283800,
       "duration_years": null,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FHLS",
@@ -361,7 +445,10 @@
       "total_cost": 797450,
       "other_fees_calculated": 260000,
       "duration_years": null,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FHLS",
@@ -373,7 +460,10 @@
       "total_cost": 800800,
       "other_fees_calculated": 260000,
       "duration_years": null,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FHLS",
@@ -385,7 +475,10 @@
       "total_cost": 695200,
       "other_fees_calculated": null,
       "duration_years": null,
-      "status": "Partial - unverified total"
+      "status": "Partial - unverified total",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FHLS",
@@ -397,7 +490,10 @@
       "total_cost": 1006000,
       "other_fees_calculated": null,
       "duration_years": null,
-      "status": "Partial - unverified total"
+      "status": "Partial - unverified total",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FAS",
@@ -409,7 +505,10 @@
       "total_cost": 765500,
       "other_fees_calculated": 221000,
       "duration_years": null,
-      "status": "Full listed fields - not reverified"
+      "status": "Full listed fields - not reverified",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     },
     {
       "faculty": "FAS",
@@ -421,7 +520,10 @@
       "total_cost": 738300,
       "other_fees_calculated": null,
       "duration_years": null,
-      "status": "Partial - unverified total"
+      "status": "Partial - unverified total",
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": null
     }
   ]
 }

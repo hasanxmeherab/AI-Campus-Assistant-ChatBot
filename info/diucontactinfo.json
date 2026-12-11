@@ -1,0 +1,32 @@
+{
+  "university": "Daffodil International University",
+  "source_url": "https://daffodilvarsity.edu.bd/",
+  "contact_page_url": "https://daffodilvarsity.edu.bd/article/contact",
+  "address": {
+    "campus": "Daffodil Smart City (DSC)",
+    "area": "Birulia",
+    "upazila_or_thana": "Savar",
+    "district_or_city": "Dhaka",
+    "postal_code": "1216",
+    "country": "Bangladesh",
+    "full_address": "Daffodil Smart City (DSC), Birulia, Savar, Dhaka-1216, Bangladesh"
+  },
+  "phones": {
+    "telephone": "+8809617901233",
+    "admission_helpline": "09617901212",
+    "international_admission_helpline": "+8809617901212",
+    "fax": "+8802224441835"
+  },
+  "emails": {
+    "admission": "admission@daffodilvarsity.edu.bd",
+    "international_admission": "int.admission@daffodilvarsity.edu.bd",
+    "general_info": "info@daffodilvarsity.edu.bd"
+  },
+  "websites": {
+    "primary": "https://daffodilvarsity.edu.bd/",
+    "alternate": "https://www.daffodil.university"
+  },
+  "social_media": {
+    "facebook": "https://www.facebook.com/daffodilvarsity.edu.bd"
+  }
+}

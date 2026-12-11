@@ -14,7 +14,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects. Physics and Mathematics at both levels.",
       "diploma_requirements": "SSC Science and Computer Technology diploma GPA 2.5 each.",
       "notes": "Maximum study gap 2 years; English remedial course if HSC English below B.",
-      "source_url": "https://daffodilvarsity.edu.bd/department/cse/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/cse/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "cis",
@@ -24,7 +26,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects. Mathematics and Physics at A-level.",
       "diploma_requirements": null,
       "notes": "Maximum study gap 2 years; English remedial course if HSC English below B.",
-      "source_url": "https://daffodilvarsity.edu.bd/department/cis/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/cis/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "eee",
@@ -34,7 +38,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects. Physics and Mathematics at both levels.",
       "diploma_requirements": "SSC GPA 3.0 male or 2.5 female; Mathematics GPA 2.0; four-year BTEB engineering diploma.",
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/eee/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/eee/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "rme",
@@ -44,7 +50,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects. Physics and Mathematics at both levels.",
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/rme/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/rme/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "nfe",
@@ -54,7 +62,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects. Chemistry and Biology at both levels.",
       "diploma_requirements": "SSC and Food or Agriculture diploma GPA 2.5 each.",
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/nfe/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/nfe/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "esdm",
@@ -64,7 +74,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects.",
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/esdm/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/esdm/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "pess",
@@ -74,7 +86,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects.",
       "diploma_requirements": "SSC and four-year Computer Technology or Graphics Design diploma GPA 2.5 each.",
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/pess/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/pess/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "ph",
@@ -84,7 +98,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects. Physics, Biology and Mathematics at both levels with B or C grades.",
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/ph/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/ph/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "jmc",
@@ -94,7 +110,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects.",
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/jmc/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/jmc/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "bba",
@@ -104,7 +122,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects.",
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/bba/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/bba/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "mkt",
@@ -114,7 +134,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects. A-level must include one B and one C.",
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/mkt/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/mkt/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "de",
@@ -124,7 +146,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects.",
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/de/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/de/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "cse",
@@ -134,7 +158,9 @@
       "english_medium_requirements": null,
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/cse/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/cse/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "cse",
@@ -144,7 +170,9 @@
       "english_medium_requirements": "5 O-level and at least 2 A-level subjects; 4 B and 3 C grades across seven subjects. Relevant degree and graduation criteria as above.",
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/cse/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/cse/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "ph",
@@ -154,7 +182,9 @@
       "english_medium_requirements": null,
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/ph/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/ph/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "jmc",
@@ -164,7 +194,9 @@
       "english_medium_requirements": null,
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/jmc/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/jmc/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "bba",
@@ -174,7 +206,9 @@
       "english_medium_requirements": null,
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/bba/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/bba/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     },
     {
       "department_code": "bba",
@@ -184,91 +218,150 @@
       "english_medium_requirements": null,
       "diploma_requirements": null,
       "notes": null,
-      "source_url": "https://daffodilvarsity.edu.bd/department/bba/admission-eligibility"
+      "source_url": "https://daffodilvarsity.edu.bd/department/bba/admission-eligibility",
+      "verified_at": null,
+      "valid_until": null
     }
   ],
   "unverified_programs": [
     {
       "program": "Software Engineering (including majors)",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Multimedia and Creative Technology",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Information Technology and Management",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Artificial Intelligence and Data Engineering",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Information and Communication Engineering",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Textile Engineering",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Architecture",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Civil Engineering",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "English",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Law",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Genetic Engineering and Biotechnology",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Pharmacy",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Agricultural Science",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Fisheries",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Management",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Accounting",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Finance and Banking",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Real Estate",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     },
     {
       "program": "Tourism and Hospitality Management",
-      "requirements": null
+      "requirements": null,
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/admission"
     }
   ],
   "documents": {
     "source_url": "https://webbackend.daffodilvarsity.edu.bd/photos/pdf/admission-checklist.pdf",
     "domestic_in_person": [
-      "Original academic certificates and transcripts: SSC/HSC for bachelor, SSC/diploma including semesters 1\u20138 for diploma applicants, SSC/HSC/graduation for masters",
+      "Original academic certificates and transcripts: SSC/HSC for bachelor, SSC/diploma including semesters 1–8 for diploma applicants, SSC/HSC/graduation for masters",
       "Copies of academic records",
       "Five recent passport-size formal photos",
       "Copies of student and parents birth certificate, NID or passport"
@@ -281,5 +374,13 @@
       "Masters applicants: bachelor records attested by university registrar"
     ]
   },
-  "notes": "Paraphrased from official pages retrieved via web search, not a complete site crawl. Null indicates not verified. Admission cycle and international criteria not confirmed. Do not infer eligibility from missing fields."
+  "notes": "Paraphrased from official pages retrieved via web search, not a complete site crawl. Null indicates not verified. Admission cycle and international criteria not confirmed. Do not infer eligibility from missing fields.",
+  "verified_at": null,
+  "valid_until": null,
+  "source_url": "https://daffodilvarsity.edu.bd/admission",
+  "admission_dates": {
+    "verified_at": null,
+    "valid_until": null,
+    "source_url": "https://daffodilvarsity.edu.bd/admission"
+  }
 }

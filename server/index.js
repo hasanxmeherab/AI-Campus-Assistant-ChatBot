@@ -8,6 +8,7 @@ import { createAdminRouter, recordUnansweredQuestion } from './admin.js'
 import { port } from './config.js'
 import { database, mongo } from './database.js'
 import { searchPassages } from './search.js'
+import { appendFreshnessWarning } from './freshness.js'
 
 const clientDirectory = fileURLToPath(new URL('../client/dist/', import.meta.url))
 const knowledgeBaseMetadata = JSON.parse(readFileSync(new URL('../info/diu_knowledge_base.json', import.meta.url), 'utf8')).metadata
@@ -113,7 +114,7 @@ app.post('/api/chat', chatRateLimit, express.json({ limit: '320kb' }), async (re
 
   try {
     response.set('Cache-Control', 'no-store')
-    const result = await answerQuestion(database, question, history.map(({ role, content }) => ({ role, content })))
+    const result = appendFreshnessWarning(await answerQuestion(database, question, history.map(({ role, content }) => ({ role, content }))))
     if (result.unanswered) {
       try { await recordUnansweredQuestion(database, question) } catch { console.warn('Could not record an unanswered question.') }
     }

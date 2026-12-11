@@ -113,12 +113,33 @@ function answerFromPassage(passage, query) {
 }
 
 function citePassage(passage, excerpt = displayText(passage.text)) {
-  return {
+  const citation = {
     filename: passage.filename,
     page: passage.page ?? null,
     excerpt,
     links: passage.urls,
     pdfUrl: passage.filename === seedFilename ? '/api/sources/diu-knowledge-base' : null,
+  }
+  if (Object.hasOwn(passage, 'verified_at') || Object.hasOwn(passage, 'valid_until')) {
+    Object.assign(citation, {
+      verified_at: passage.verified_at ?? null,
+      valid_until: passage.valid_until ?? null,
+      source_url: passage.source_url ?? passage.urls?.[0] ?? null,
+    })
+  }
+  return citation
+}
+
+function departmentListing(passages) {
+  const departmentPassages = passages.filter(({ section }) => /^Departments\s*\//i.test(section))
+  const departments = departmentPassages.flatMap(({ text }) => {
+    const match = text.match(/departments:\s*(.+?)\.?$/i)
+    return match ? match[1].split(';').map((name) => name.trim()).filter(Boolean) : []
+  })
+  if (!departments.length) return null
+  return {
+    answer: `DIU departments include:\n${[...new Set(departments)].join('\n')}`,
+    sources: departmentPassages.map((passage) => citePassage(passage)),
   }
 }
 
@@ -151,6 +172,20 @@ export async function answerQuestion(database, question, history = []) {
   }
 
   const originalQuery = normalizeQuestion(question)
+  if (/\b(?:admission|admissions)\b/i.test(question) && /\b(?:phone|telephone|number|call|helpline|mobile)\b/i.test(question)) {
+    const contacts = await listPassages(database)
+    const contact = contacts.find(({ filename, section, text }) =>
+      filename === 'diucontactinfo.json' && /contact\s*\/\s*admission office/i.test(section) && /\+?\d[\d\s()-]{7,}/.test(text),
+    ) || contacts.find(({ section, text }) =>
+      /contact\s*\/\s*admission office/i.test(section) && /\+?\d[\d\s()-]{7,}/.test(text),
+    )
+    const phone = contact?.text.match(/\+?\d[\d\s()-]{7,}/)?.[0]
+    if (contact && phone) return { answer: `The DIU Admissions Office helpline is ${phone}.`, sources: [citePassage(contact)] }
+  }
+  if (originalQuery.includes('department') && (originalQuery.includes('program') || originalQuery.includes('offer') || originalQuery.includes('have') || originalQuery.includes('list'))) {
+    const answer = departmentListing(await listPassages(database))
+    if (answer) return answer
+  }
   if (needsAdmissionProgram(originalQuery)) return { answer: askAdmissionProgram, sources: [] }
 
   let passages

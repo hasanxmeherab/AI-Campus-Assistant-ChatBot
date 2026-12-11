@@ -1,4 +1,5 @@
 import { terms } from './search.js'
+import { normalizeFreshness } from './freshness.js'
 
 const amount = new Intl.NumberFormat('en')
 const feeFields = {
@@ -64,6 +65,7 @@ export function tuitionPassages(data) {
       section: `Undergraduate tuition fees / ${program.faculty} / ${program.program}`,
       text,
       urls: data.reference_urls,
+      ...normalizeFreshness(program),
       tuition: { ...program, session, feeConflict },
     }
   })

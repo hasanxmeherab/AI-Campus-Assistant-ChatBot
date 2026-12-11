@@ -1,4 +1,5 @@
 import { terms } from './search.js'
+import { normalizeFreshness } from './freshness.js'
 
 const requirementFields = {
   general_requirements: 'General requirements',
@@ -79,6 +80,7 @@ export function admissionPassages(data) {
       section: `Admission eligibility / ${entry.level} / ${entry.program} (${entry.department_code.toUpperCase()} department)`,
       text: [`${entry.program} (${entry.level}) admission eligibility.`, ...fields, cycle].join('\n'),
       urls: [entry.source_url],
+      ...normalizeFreshness(entry),
       admission: { program: entry.program, level: entry.level, fields, cycle },
     }
   })
@@ -91,6 +93,7 @@ export function admissionPassages(data) {
       section: `Admission eligibility / ${entry.program}`,
       text: `The admission requirements for ${entry.program} have not been verified. Ask DIU Admissions to confirm eligibility for the program and intake.`,
       urls: [data.source],
+      ...normalizeFreshness({ ...entry, source_url: entry.source_url ?? data.source }),
       admission: { program: entry.program, level: 'undergraduate' },
     }
   })

@@ -1,3 +1,5 @@
+import { normalizeFreshness } from './freshness.js'
+
 const passageLimit = 4000
 const statuses = {
   policy_listed: 'Listed in policy. Confirm availability for the applicant’s intake.',
@@ -76,7 +78,10 @@ function prepareRecord(record, seen) {
       .map(([field, label]) => `${label}: ${formatField(application[field])}`),
   ]
   if (notes !== null) fields.push(`Notes: ${formatField(notes)}`)
-  return { name, programs, intake, status: source.status, text: fields.join('\n'), url: source.official_policy_url }
+  return {
+    name, programs, intake, status: source.status, text: fields.join('\n'), url: source.official_policy_url,
+    ...normalizeFreshness({ verified_at: record.verified_at ?? source.verified_at ?? source.date_checked ?? null, valid_until: record.valid_until ?? source.valid_until ?? null, source_url: record.source_url ?? source.source_url ?? source.official_policy_url }),
+  }
 }
 
 export function waiverPassages(data) {
@@ -99,6 +104,7 @@ export function waiverPassages(data) {
       `Missing information: ${formatField(policy.null_meaning)}`,
     ].join('\n'),
     urls: policy.source_urls,
+    ...normalizeFreshness(policy),
   }
 
   const seen = new Set()
@@ -109,24 +115,25 @@ export function waiverPassages(data) {
       throw new Error(`Invalid waiver record ${index + 1}: ${error.message}`, { cause: error })
     }
   })
-  const groups = Map.groupBy(records, ({ name, programs, intake, status }) => JSON.stringify([name, programs, intake, status]))
+  const groups = Map.groupBy(records, ({ name, programs, intake, status, verified_at, valid_until, source_url }) => JSON.stringify([name, programs, intake, status, verified_at, valid_until, source_url]))
   const passages = [general]
   for (const group of groups.values()) {
-    const { name, programs, intake, status } = group[0]
+    const { name, programs, intake, status, verified_at, valid_until, source_url } = group[0]
     const section = `Scholarships and waivers / ${name} / ${programs}`
     const header = `${name} waiver or scholarship. Programs listed: ${programs}. Intake: ${intake}. ${statuses[status]}`
     let text = header
     let urls = new Set()
     for (const record of group) {
       if (urls.size && text.length + record.text.length + 2 > passageLimit) {
-        passages.push({ section, text, urls: [...urls] })
+        passages.push({ section, text, urls: [...urls], verified_at, valid_until, source_url })
         text = header
         urls = new Set()
       }
       text += `\n\n${record.text}`
       urls.add(record.url)
     }
-    passages.push({ section, text, urls: [...urls] })
+    passages.push({ section, text, urls: [...urls], verified_at, valid_until, source_url })
   }
   return passages
 }
+
