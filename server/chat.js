@@ -131,17 +131,33 @@ function citePassage(passage, excerpt = displayText(passage.text)) {
   return citation
 }
 
-function departmentListing(passages) {
-  const departmentPassages = passages.filter(({ section }) => /^Departments\s*\//i.test(section))
-  const departments = departmentPassages.flatMap(({ text }) => {
-    const match = text.match(/departments:\s*(.+?)\.?$/i)
-    return match ? match[1].split(';').map((name) => name.trim()).filter(Boolean) : []
+export function findDepartmentAnswer(passages, question) {
+  const query = normalizeQuestion(question)
+  if (!query.includes('department')) return null
+  const facultyWise = query.includes('faculty') || /faculty[ -]+wise|departments?\s+by\s+faculty|each\s+faculty/i.test(question)
+  const broadList = query.some((term) => ['program', 'offer', 'have', 'list', 'faculty'].includes(term))
+  if (!facultyWise && !broadList) return null
+
+  const groups = passages.flatMap((passage) => {
+    const faculty = passage.section.match(/^Departments\s*\/\s*(.+)$/i)?.[1]?.trim()
+    const match = passage.text.match(/departments:\s*(.+?)\.?$/i)
+    if (!faculty || !match) return []
+    const departments = [...new Set(match[1].split(';').map((name) => name.trim()).filter(Boolean))]
+    return departments.length ? [{ faculty, departments, passage }] : []
   })
-  if (!departments.length) return null
-  return {
-    answer: `DIU departments include:\n${[...new Set(departments)].join('\n')}`,
-    sources: departmentPassages.map((passage) => citePassage(passage)),
+  if (!groups.length) {
+    return facultyWise ? {
+      answer: 'Faculty-wise department names are not available in the current knowledge base. Please check DIU’s official faculty directory.',
+      sources: [],
+    } : null
   }
+
+  const sources = groups.map(({ passage }) => citePassage(passage))
+  if (facultyWise) return {
+    answer: `Available faculty-wise department listings:\n\n${groups.map(({ faculty, departments }) => `${faculty}:\n${departments.join(', ')}`).join('\n\n')}`,
+    sources,
+  }
+  return { answer: `DIU departments include:\n${groups.flatMap(({ departments }) => departments).join('\n')}`, sources }
 }
 
 export function findAdmissionDateAnswer(passages, question) {
@@ -278,8 +294,8 @@ export async function answerQuestion(database, question, history = [], { disable
     const phone = contact?.text.match(/\+?\d[\d\s()-]{7,}/)?.[0]
     if (contact && phone) return { answer: `The DIU Admissions Office helpline is ${phone}.`, sources: [citePassage(contact)] }
   }
-  if (originalQuery.includes('department') && (originalQuery.includes('program') || originalQuery.includes('offer') || originalQuery.includes('have') || originalQuery.includes('list'))) {
-    const answer = departmentListing(await listPassages(database))
+  if (originalQuery.includes('department') && (originalQuery.includes('program') || originalQuery.includes('offer') || originalQuery.includes('have') || originalQuery.includes('list') || originalQuery.includes('faculty'))) {
+    const answer = findDepartmentAnswer(await listPassages(database), question)
     if (answer) return answer
   }
   if (needsAdmissionProgram(originalQuery)) return { answer: askAdmissionProgram, sources: [] }

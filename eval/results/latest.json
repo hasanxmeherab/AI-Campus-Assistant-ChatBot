@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-11T17:38:35.692Z",
+  "generated_at": "2026-12-11T17:42:13.996Z",
   "mode": "local deterministic pipeline with imported JSON fixtures; generative providers disabled",
-  "total": 112,
-  "passed": 112,
+  "total": 113,
+  "passed": 113,
   "pass_rate": 1,
   "categories": {
     "departments": {
-      "passed": 31,
-      "total": 31,
+      "passed": 32,
+      "total": 32,
       "pass_rate": 1
     },
     "faculty": {

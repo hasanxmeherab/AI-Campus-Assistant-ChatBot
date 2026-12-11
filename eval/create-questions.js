@@ -35,6 +35,13 @@ for (const [index, row] of kb.departments.entries()) {
     category: 'departments',
   })
 }
+questions.push({
+  id: 'faculty-wise-department-list',
+  question: 'Can you give me faculty-wise department names?',
+  expected_facts: kb.departments.map(({ department }) => department),
+  source_passage_ids: [...new Set(kb.departments.map(({ faculty }) => basePassages.findIndex((item) => item.section === `Departments / ${faculty}`)).map((index) => sourceId('diu_knowledge_base.json', index)))],
+  category: 'departments',
+})
 
 const facultyGroups = [...new Set(kb.departments.map((row) => row.faculty))]
 for (const [index, faculty] of facultyGroups.entries()) {
