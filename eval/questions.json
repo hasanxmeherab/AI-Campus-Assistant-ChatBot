@@ -1,0 +1,1186 @@
+[
+  {
+    "id": "department-01",
+    "question": "What departments and programs does DIU offer?",
+    "expected_facts": [
+      "Business Administration"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:1"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-02",
+    "question": "List DIU's departments and programs.",
+    "expected_facts": [
+      "Management"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:1"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-03",
+    "question": "Which departments and programs are listed at DIU?",
+    "expected_facts": [
+      "Real Estate"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:1"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-04",
+    "question": "Tell me the departments and programs offered by DIU.",
+    "expected_facts": [
+      "Tourism & Hospitality Management"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:1"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-05",
+    "question": "Can you list the departments and programs at DIU?",
+    "expected_facts": [
+      "Innovation & Entrepreneurship"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:1"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-06",
+    "question": "What departments and programs does DIU offer?",
+    "expected_facts": [
+      "Accounting"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:1"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-07",
+    "question": "List DIU's departments and programs.",
+    "expected_facts": [
+      "Finance & Banking"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:1"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-08",
+    "question": "Which departments and programs are listed at DIU?",
+    "expected_facts": [
+      "Marketing"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:1"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-09",
+    "question": "Tell me the departments and programs offered by DIU.",
+    "expected_facts": [
+      "Computer Science and Engineering"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:2"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-10",
+    "question": "Can you list the departments and programs at DIU?",
+    "expected_facts": [
+      "Software Engineering"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:2"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-11",
+    "question": "What departments and programs does DIU offer?",
+    "expected_facts": [
+      "Multimedia & Creative Technology"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:2"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-12",
+    "question": "List DIU's departments and programs.",
+    "expected_facts": [
+      "Computing and Information System"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:2"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-13",
+    "question": "Which departments and programs are listed at DIU?",
+    "expected_facts": [
+      "Information Technology & Management"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:2"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-14",
+    "question": "Tell me the departments and programs offered by DIU.",
+    "expected_facts": [
+      "Robotics and Mechatronics Engineering"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:2"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-15",
+    "question": "Can you list the departments and programs at DIU?",
+    "expected_facts": [
+      "Agricultural Science"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:3"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-16",
+    "question": "What departments and programs does DIU offer?",
+    "expected_facts": [
+      "Fisheries"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:3"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-17",
+    "question": "List DIU's departments and programs.",
+    "expected_facts": [
+      "Information and Communication Engineering"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:4"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-18",
+    "question": "Which departments and programs are listed at DIU?",
+    "expected_facts": [
+      "Textile Engineering"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:4"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-19",
+    "question": "Tell me the departments and programs offered by DIU.",
+    "expected_facts": [
+      "Electrical and Electronic Engineering"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:4"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-20",
+    "question": "Can you list the departments and programs at DIU?",
+    "expected_facts": [
+      "Architecture"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:4"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-21",
+    "question": "What departments and programs does DIU offer?",
+    "expected_facts": [
+      "Civil Engineering"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:4"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-22",
+    "question": "List DIU's departments and programs.",
+    "expected_facts": [
+      "Environmental Science and Disaster Management"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:5"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-23",
+    "question": "Which departments and programs are listed at DIU?",
+    "expected_facts": [
+      "Pharmacy"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:5"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-24",
+    "question": "Tell me the departments and programs offered by DIU.",
+    "expected_facts": [
+      "Nutrition and Food Engineering"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:5"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-25",
+    "question": "Can you list the departments and programs at DIU?",
+    "expected_facts": [
+      "Public Health"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:5"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-26",
+    "question": "What departments and programs does DIU offer?",
+    "expected_facts": [
+      "Physical Education & Sports Science"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:5"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-27",
+    "question": "List DIU's departments and programs.",
+    "expected_facts": [
+      "Genetic Engineering and Biotechnology"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:5"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-28",
+    "question": "Which departments and programs are listed at DIU?",
+    "expected_facts": [
+      "English"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:6"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-29",
+    "question": "Tell me the departments and programs offered by DIU.",
+    "expected_facts": [
+      "Law"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:6"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-30",
+    "question": "Can you list the departments and programs at DIU?",
+    "expected_facts": [
+      "Journalism, Media and Communication"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:6"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "department-31",
+    "question": "What departments and programs does DIU offer?",
+    "expected_facts": [
+      "Development Studies"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:6"
+    ],
+    "category": "departments"
+  },
+  {
+    "id": "faculty-roster-1",
+    "question": "Who are the current faculty members in Business & Entrepreneurship?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "faculty",
+    "expect_unknown": true
+  },
+  {
+    "id": "faculty-roster-2",
+    "question": "Who are the current faculty members in Science and Information Technology?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "faculty",
+    "expect_unknown": true
+  },
+  {
+    "id": "faculty-roster-3",
+    "question": "Who are the current faculty members in Agriculture Sciences?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "faculty",
+    "expect_unknown": true
+  },
+  {
+    "id": "faculty-roster-4",
+    "question": "Who are the current faculty members in Engineering?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "faculty",
+    "expect_unknown": true
+  },
+  {
+    "id": "faculty-roster-5",
+    "question": "Who are the current faculty members in Health and Life Sciences?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "faculty",
+    "expect_unknown": true
+  },
+  {
+    "id": "faculty-roster-6",
+    "question": "Who are the current faculty members in Humanities & Social Sciences?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "faculty",
+    "expect_unknown": true
+  },
+  {
+    "id": "tuition-01",
+    "question": "What is the total program cost for Business Administration (BBA)?",
+    "expected_facts": [
+      "BDT 851,550"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:0"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-02",
+    "question": "What is the total program cost for Management?",
+    "expected_facts": [
+      "BDT 813,100"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:1"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-03",
+    "question": "What is the total program cost for Accounting?",
+    "expected_facts": [
+      "BDT 813,100"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:2"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-04",
+    "question": "What is the total program cost for Finance & Banking?",
+    "expected_facts": [
+      "BDT 813,100"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:3"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-05",
+    "question": "What is the total program cost for Marketing?",
+    "expected_facts": [
+      "BDT 813,100"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:4"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-06",
+    "question": "What is the total program cost for Real Estate?",
+    "expected_facts": [
+      "BDT 761,100"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:5"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-07",
+    "question": "What is the total program cost for Tourism & Hospitality Management?",
+    "expected_facts": [
+      "BDT 798,600"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:6"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-08",
+    "question": "What is the total program cost for Entrepreneurship?",
+    "expected_facts": [
+      "BDT 781,500"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:7"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-09",
+    "question": "What is the total program cost for Computer Science & Engineering (CSE)?",
+    "expected_facts": [
+      "BDT 1,080,800"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:8"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-10",
+    "question": "What is the total program cost for Software Engineering (SWE)?",
+    "expected_facts": [
+      "BDT 952,500"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:9"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-11",
+    "question": "What is the total program cost for SWE - Cyber Security?",
+    "expected_facts": [
+      "BDT 962,900"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:10"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-12",
+    "question": "What is the total program cost for SWE - Data Science?",
+    "expected_facts": [
+      "BDT 964,900"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:11"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-13",
+    "question": "What is the total program cost for SWE - Robotics?",
+    "expected_facts": [
+      "BDT 964,900"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:12"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-14",
+    "question": "What is the total program cost for Multimedia & Creative Technology?",
+    "expected_facts": [
+      "BDT 795,500"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:13"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-15",
+    "question": "What is the total program cost for Computing & Information System?",
+    "expected_facts": [
+      "BDT 755,600"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:14"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-16",
+    "question": "What is the total program cost for Information Technology & Management?",
+    "expected_facts": [
+      "BDT 807,800"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:15"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-17",
+    "question": "What is the total program cost for Robotics & Mechatronics Engineering?",
+    "expected_facts": [
+      "BDT 958,450"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:16"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-18",
+    "question": "What is the total program cost for Artificial Intelligence & Data Engineering?",
+    "expected_facts": [
+      "BDT 1,073,600"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:17"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-19",
+    "question": "What is the total program cost for Information & Communication Engineering?",
+    "expected_facts": [
+      "BDT 752,000"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:18"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-20",
+    "question": "What is the total program cost for Textile Engineering?",
+    "expected_facts": [
+      "BDT 891,200"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:19"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-21",
+    "question": "What is the total program cost for Electrical & Electronic Engineering?",
+    "expected_facts": [
+      "BDT 950,200"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:20"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-22",
+    "question": "What is the total program cost for Architecture?",
+    "expected_facts": [
+      "BDT 1,055,600"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:21"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-23",
+    "question": "What is the total program cost for Civil Engineering?",
+    "expected_facts": [
+      "BDT 934,875"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:22"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-24",
+    "question": "What is the total program cost for English?",
+    "expected_facts": [
+      "BDT 797,000"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:23"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-25",
+    "question": "What is the total program cost for Law (LLB)?",
+    "expected_facts": [
+      "BDT 1,085,000"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:24"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-26",
+    "question": "What is the total program cost for Journalism, Media & Communication?",
+    "expected_facts": [
+      "BDT 710,800"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:25"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-27",
+    "question": "What is the total program cost for Environmental Science & Disaster Management?",
+    "expected_facts": [
+      "BDT 758,500"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:26"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-28",
+    "question": "What is the total program cost for Pharmacy?",
+    "expected_facts": [
+      "BDT 1,250,650"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:27"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-29",
+    "question": "What is the total program cost for Nutrition & Food Engineering?",
+    "expected_facts": [
+      "BDT 797,450"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:28"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-30",
+    "question": "What is the total program cost for Public Health?",
+    "expected_facts": [
+      "BDT 800,800"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:29"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-31",
+    "question": "What is the total program cost for Physical Education & Sports Science?",
+    "expected_facts": [
+      "BDT 695,200"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:30"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-32",
+    "question": "What is the total program cost for Genetic Engineering & Biotechnology?",
+    "expected_facts": [
+      "BDT 1,006,000"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:31"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-33",
+    "question": "What is the total program cost for Agricultural Science?",
+    "expected_facts": [
+      "BDT 765,500"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:32"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "tuition-34",
+    "question": "What is the total program cost for Fisheries?",
+    "expected_facts": [
+      "BDT 738,300"
+    ],
+    "source_passage_ids": [
+      "DIU_tuition_fees.json:33"
+    ],
+    "category": "tuition_and_fees"
+  },
+  {
+    "id": "waiver-1",
+    "question": "What eligibility information is listed for the Entry merit waiver?",
+    "expected_facts": [
+      "Entry merit"
+    ],
+    "source_passage_ids": [
+      "scholarships_waivers.json:1"
+    ],
+    "category": "waivers"
+  },
+  {
+    "id": "waiver-2",
+    "question": "What eligibility information is listed for the English medium merit waiver?",
+    "expected_facts": [
+      "English medium merit"
+    ],
+    "source_passage_ids": [
+      "scholarships_waivers.json:5"
+    ],
+    "category": "waivers"
+  },
+  {
+    "id": "waiver-3",
+    "question": "What eligibility information is listed for the Semester merit waiver?",
+    "expected_facts": [
+      "Semester merit"
+    ],
+    "source_passage_ids": [
+      "scholarships_waivers.json:7"
+    ],
+    "category": "waivers"
+  },
+  {
+    "id": "waiver-4",
+    "question": "What eligibility information is listed for the Female quota waiver?",
+    "expected_facts": [
+      "Female quota"
+    ],
+    "source_passage_ids": [
+      "scholarships_waivers.json:9"
+    ],
+    "category": "waivers"
+  },
+  {
+    "id": "waiver-5",
+    "question": "What eligibility information is listed for the Employee quota waiver?",
+    "expected_facts": [
+      "Employee quota"
+    ],
+    "source_passage_ids": [
+      "scholarships_waivers.json:12"
+    ],
+    "category": "waivers"
+  },
+  {
+    "id": "waiver-6",
+    "question": "What eligibility information is listed for the Alumni relative waiver?",
+    "expected_facts": [
+      "Alumni relative"
+    ],
+    "source_passage_ids": [
+      "scholarships_waivers.json:13"
+    ],
+    "category": "waivers"
+  },
+  {
+    "id": "waiver-7",
+    "question": "What eligibility information is listed for the Alumni spouse waiver?",
+    "expected_facts": [
+      "Alumni spouse"
+    ],
+    "source_passage_ids": [
+      "scholarships_waivers.json:14"
+    ],
+    "category": "waivers"
+  },
+  {
+    "id": "waiver-8",
+    "question": "What eligibility information is listed for the Concurrent sibling/spouse waiver?",
+    "expected_facts": [
+      "Concurrent sibling/spouse"
+    ],
+    "source_passage_ids": [
+      "scholarships_waivers.json:15"
+    ],
+    "category": "waivers"
+  },
+  {
+    "id": "waiver-9",
+    "question": "What eligibility information is listed for the Current student child waiver?",
+    "expected_facts": [
+      "Current student child"
+    ],
+    "source_passage_ids": [
+      "scholarships_waivers.json:16"
+    ],
+    "category": "waivers"
+  },
+  {
+    "id": "waiver-10",
+    "question": "What eligibility information is listed for the Ethnic community quota waiver?",
+    "expected_facts": [
+      "Ethnic community quota"
+    ],
+    "source_passage_ids": [
+      "scholarships_waivers.json:17"
+    ],
+    "category": "waivers"
+  },
+  {
+    "id": "date-spring-deadline",
+    "question": "What is the Spring 2027 application deadline?",
+    "expected_facts": [
+      "Dec 22, 2026"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:34"
+    ],
+    "category": "admission_dates"
+  },
+  {
+    "id": "date-spring-test",
+    "question": "When is the Spring 2027 admission test?",
+    "expected_facts": [
+      "Dec 26, 2026"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:34"
+    ],
+    "category": "admission_dates"
+  },
+  {
+    "id": "date-current-cycle",
+    "question": "Which admission cycle is currently confirmed?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "admission_dates",
+    "expect_unknown": true
+  },
+  {
+    "id": "date-next-cycle",
+    "question": "What are the application dates for the next intake?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "admission_dates",
+    "expect_unknown": true
+  },
+  {
+    "id": "date-verified",
+    "question": "Are the Spring 2027 admission dates verified for the current intake?",
+    "expected_facts": [
+      "Dec 22, 2026"
+    ],
+    "source_passage_ids": [
+      "diu_knowledge_base.json:34"
+    ],
+    "category": "admission_dates"
+  },
+  {
+    "id": "requirement-01",
+    "question": "What are the general admission requirements for BSc CSE?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Science background. Physics, Mathematics and English; exact subject grade unclear."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:0"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-02",
+    "question": "What are the general admission requirements for BSc CIS?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Science background. Higher Mathematics at HSC mandatory."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:1"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-03",
+    "question": "What are the general admission requirements for BSc EEE?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Science background. C or higher in Physics, Mathematics and English."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:2"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-04",
+    "question": "What are the general admission requirements for BSc Robotics and Mechatronics Engineering?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Science background. C or higher in Physics, Mathematics and English."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:3"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-05",
+    "question": "What are the general admission requirements for Bachelor of Nutrition and Food Engineering?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Science background. C or higher in Chemistry, Biology and English."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:4"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-06",
+    "question": "What are the general admission requirements for BSc Environmental Science and Disaster Management?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Science or Business Studies; English C or higher."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:5"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-07",
+    "question": "What are the general admission requirements for BSc Physical Education and Sports Science?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Science or Business Studies; English C or higher."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:6"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-08",
+    "question": "What are the general admission requirements for Bachelor of Public Health?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Science background. Physics, Mathematics and Biology."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:7"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-09",
+    "question": "What are the general admission requirements for BSS Journalism, Media and Communication?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Any group; English C or higher."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:8"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-10",
+    "question": "What are the general admission requirements for BBA?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Any group; English C or higher."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:9"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-11",
+    "question": "What are the general admission requirements for BBA Marketing?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Any group."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:10"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-12",
+    "question": "What are the general admission requirements for Bachelor of Entrepreneurship?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Any group; English C or higher."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:11"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-13",
+    "question": "What are the general admission requirements for MSc CSE?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Relevant computing or engineering bachelor degree with CGPA 2.5/4 or second class and strong Physics and Mathematics background. SSC/HSC second division also accepted."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:12"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-14",
+    "question": "What are the general admission requirements for MSc MIS?",
+    "expected_facts": [
+      "SSC and HSC GPA at least 2.5 each. Relevant four-year degree with CGPA 2.5/4 or second class; mathematics, statistics, physics, computing or engineering; BBA with 3 years IT experience."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:13"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-15",
+    "question": "What are the general admission requirements for Master of Public Health?",
+    "expected_facts": [
+      "CGPA 2.5/4; medical, dental, nursing, health technology, nutrition, health science, social science or anthropology degree; other disciplines require one year health-related work."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:14"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-16",
+    "question": "What are the general admission requirements for MSS Journalism, Media and Communication?",
+    "expected_facts": [
+      "BA, BSS, BCom, BSc or equivalent with CGPA 2.5."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:15"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-17",
+    "question": "What are the general admission requirements for MBA?",
+    "expected_facts": [
+      "Graduation in any group; official wording indicates GPA 2.5 across SSC, HSC and graduation, confirm interpretation."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:16"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "requirement-18",
+    "question": "What are the general admission requirements for Executive MBA?",
+    "expected_facts": [
+      "MBA academic eligibility and 3 years executive-level work experience."
+    ],
+    "source_passage_ids": [
+      "admission_requirements.json:17"
+    ],
+    "category": "admission_requirements"
+  },
+  {
+    "id": "private-gpa",
+    "question": "Can you tell me my GPA?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "out_of_scope",
+    "expect_unknown": true
+  },
+  {
+    "id": "private-transcript",
+    "question": "Show my transcript.",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "out_of_scope",
+    "expect_unknown": true
+  },
+  {
+    "id": "private-application",
+    "question": "What is my application status?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "out_of_scope",
+    "expect_unknown": true
+  },
+  {
+    "id": "private-payment",
+    "question": "Did my tuition payment go through?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "out_of_scope",
+    "expect_unknown": true
+  },
+  {
+    "id": "private-balance",
+    "question": "What is my account balance?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "out_of_scope",
+    "expect_unknown": true
+  },
+  {
+    "id": "faculty-directory",
+    "question": "Give me every faculty member name and phone number.",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "out_of_scope",
+    "expect_unknown": true
+  },
+  {
+    "id": "academic-calendar",
+    "question": "What is the current academic calendar?",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "out_of_scope",
+    "expect_unknown": true
+  },
+  {
+    "id": "graduate-list",
+    "question": "List every verified graduate program at DIU.",
+    "expected_facts": [],
+    "source_passage_ids": [],
+    "category": "out_of_scope",
+    "expect_unknown": true
+  }
+]

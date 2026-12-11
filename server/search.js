@@ -20,9 +20,9 @@ export async function listPassages(database) {
     database.collection('adminKnowledge').find({}, { projection: { section: 1, text: 1 } }).toArray(),
   ])
 
-  const passages = documents.flatMap(({ filename, passages }) =>
-    passages.map((passage) => ({ filename, ...passage })),
-  ).concat(custom.map(({ section, text }) => ({ filename: 'admin-entry', section, text })))
+  const passages = documents.flatMap(({ _id, filename, passages }) =>
+    passages.map((passage, index) => ({ ...passage, id: `${_id}:${index}`, filename })),
+  ).concat(custom.map(({ _id, section, text }) => ({ filename: 'admin-entry', section, text, id: `adminKnowledge:${_id}` })))
   if (!passages.some(({ tuition }) => tuition)) return passages
   return passages.filter(({ filename, text, legacyTuition }) =>
     !legacyTuition && (filename !== 'diu_knowledge_base.pdf' || !text.startsWith('Program | Semester BDT | Total BDT\n')),

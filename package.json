@@ -19,6 +19,7 @@
     "import:admissions": "node server/import-admissions.js",
     "import:waivers": "node server/import-waivers.js",
     "start": "npm start --workspace server",
-    "test": "npm test --workspace server"
+    "test": "npm test --workspace server",
+    "eval": "node eval/run.js"
   }
 }

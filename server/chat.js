@@ -114,6 +114,7 @@ function answerFromPassage(passage, query) {
 
 function citePassage(passage, excerpt = displayText(passage.text)) {
   const citation = {
+    id: passage.id ?? null,
     filename: passage.filename,
     page: passage.page ?? null,
     excerpt,
@@ -159,7 +160,7 @@ function noEvidenceReply(passages) {
   }
 }
 
-export async function answerQuestion(database, question, history = []) {
+export async function answerQuestion(database, question, history = [], { disableGenerative = false } = {}) {
   const casualMessage = question.trim().replaceAll("'", '’').replace(/\s+/g, ' ').replace(/[.!?,]+$/, '').trimEnd()
   const casualReply = smallTalk.find(([pattern]) => pattern.test(casualMessage))?.[1]
   if (casualReply) return { answer: casualReply, sources: [] }
@@ -199,13 +200,14 @@ export async function answerQuestion(database, question, history = []) {
 
   const signal = AbortSignal.timeout(35000)
   let searchQuestion = question
-  let notice = aiProviders.length ? undefined : 'AI replies are currently disabled.'
+  const useAI = aiProviders.length > 0 && !disableGenerative
+  let notice = useAI ? undefined : 'AI replies are currently disabled.'
 
   function useFallback() {
     notice = 'AI replies are temporarily unavailable.'
   }
 
-  if (aiProviders.length) {
+  if (useAI) {
     try {
       const turn = await continueConversation(question, history, signal)
       if (turn.kind === 'general') return { answer: turn.answer, sources: [] }
@@ -241,7 +243,7 @@ export async function answerQuestion(database, question, history = []) {
     : findTuitionAnswer(passages, query)
   if (tuitionAnswer && !history.length && !notice) return tuitionAnswer
 
-  if (aiProviders.length && !notice) {
+  if (useAI && !notice) {
     try {
       const result = await generateAnswer(passages, { question, searchQuestion, keywordQuery, history, signal })
       if (result.answer) {
@@ -265,5 +267,5 @@ export async function answerQuestion(database, question, history = []) {
     if (answer) return { answer, sources: [citePassage(passage)], notice }
   }
 
-  return notice ? { answer: replyUnavailable, sources: [] } : noEvidenceReply(passages)
+  return useAI ? { answer: replyUnavailable, sources: [] } : noEvidenceReply(passages)
 }

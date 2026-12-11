@@ -1,0 +1,185 @@
+{
+  "generated_at": "2026-12-11T17:27:51.672Z",
+  "mode": "local deterministic pipeline with imported JSON fixtures; generative providers disabled",
+  "total": 112,
+  "passed": 101,
+  "pass_rate": 0.9018,
+  "categories": {
+    "departments": {
+      "passed": 31,
+      "total": 31,
+      "pass_rate": 1
+    },
+    "faculty": {
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 1
+    },
+    "tuition_and_fees": {
+      "passed": 34,
+      "total": 34,
+      "pass_rate": 1
+    },
+    "waivers": {
+      "passed": 0,
+      "total": 10,
+      "pass_rate": 0
+    },
+    "admission_dates": {
+      "passed": 4,
+      "total": 5,
+      "pass_rate": 0.8
+    },
+    "admission_requirements": {
+      "passed": 18,
+      "total": 18,
+      "pass_rate": 1
+    },
+    "out_of_scope": {
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 1
+    }
+  },
+  "failures": [
+    {
+      "id": "waiver-1",
+      "category": "waivers",
+      "question": "What eligibility information is listed for the Entry merit waiver?",
+      "missing_facts": [],
+      "missing_sources": [
+        "scholarships_waivers.json:1"
+      ],
+      "expected_unknown": false,
+      "answer": "Ordinary tuition waivers cover: Tuition only.\nFees excluded from ordinary waivers: Admission, Semester, Library, Lab, Extracurricular, Improvement, Retake, Project, Dissertation, Internship.\nCombining or stacking waivers: Normally highest single waiver only; named funds may have separate eligibility.\nEnglish I and II minimum grade: 3.\nCredit rules: Detailed policy uses trimester/bi-semester thresholds; financial aid portal gives generic 12 undergraduate/9 postgraduate and possible relaxation. Confirm exceptions. Specific rules take precedence provisionally.\nPolicy conflicts and scope: FAQ publishes older merit rates; prefer dated Spring 2026 tables., Spring 2027 applicability not confirmed., Agriculture faculty not explicitly mapped in merit tables., General credit thresholds used for entry merit records; not repeated in specific merit tables.\nMissing information: Not specified or not verified; never infer zero or eligibility."
+    },
+    {
+      "id": "waiver-2",
+      "category": "waivers",
+      "question": "What eligibility information is listed for the English medium merit waiver?",
+      "missing_facts": [
+        "English medium merit"
+      ],
+      "missing_sources": [
+        "scholarships_waivers.json:5"
+      ],
+      "expected_unknown": false,
+      "answer": "I don’t have verified information to answer that. Please confirm with DIU Admissions at admission@daffodilvarsity.edu.bd."
+    },
+    {
+      "id": "waiver-3",
+      "category": "waivers",
+      "question": "What eligibility information is listed for the Semester merit waiver?",
+      "missing_facts": [
+        "Semester merit"
+      ],
+      "missing_sources": [
+        "scholarships_waivers.json:7"
+      ],
+      "expected_unknown": false,
+      "answer": "Ordinary tuition waivers cover: Tuition only.\nFees excluded from ordinary waivers: Admission, Semester, Library, Lab, Extracurricular, Improvement, Retake, Project, Dissertation, Internship.\nCombining or stacking waivers: Normally highest single waiver only; named funds may have separate eligibility.\nEnglish I and II minimum grade: 3.\nCredit rules: Detailed policy uses trimester/bi-semester thresholds; financial aid portal gives generic 12 undergraduate/9 postgraduate and possible relaxation. Confirm exceptions. Specific rules take precedence provisionally.\nPolicy conflicts and scope: FAQ publishes older merit rates; prefer dated Spring 2026 tables., Spring 2027 applicability not confirmed., Agriculture faculty not explicitly mapped in merit tables., General credit thresholds used for entry merit records; not repeated in specific merit tables.\nMissing information: Not specified or not verified; never infer zero or eligibility."
+    },
+    {
+      "id": "waiver-4",
+      "category": "waivers",
+      "question": "What eligibility information is listed for the Female quota waiver?",
+      "missing_facts": [],
+      "missing_sources": [
+        "scholarships_waivers.json:9"
+      ],
+      "expected_unknown": false,
+      "answer": "Female quota. Percentage unverified. Eligibility details unverified.\nDIU employee / first blood relatives. Percentage unverified. Eligibility details unverified.\nFirst blood relatives of alumni. Percentage unverified. Eligibility details unverified.\nSpouse of DIU alumni. Percentage unverified. Eligibility details unverified.\nPhysically challenged / specially able. Percentage unverified. Eligibility details unverified.\nTribal / ethnic group. Percentage unverified. Eligibility details unverified.\nSibling / spouse. Percentage unverified. Eligibility details unverified.\nSon or daughter of current students. Percentage unverified. Eligibility details unverified.\nGroup admission (3-5 students). Percentage unverified. Eligibility details unverified.\nFirst batch of a program. Percentage unverified. Eligibility details unverified.\nConfirm the current policy with DIU before applying."
+    },
+    {
+      "id": "waiver-5",
+      "category": "waivers",
+      "question": "What eligibility information is listed for the Employee quota waiver?",
+      "missing_facts": [
+        "Employee quota"
+      ],
+      "missing_sources": [
+        "scholarships_waivers.json:12"
+      ],
+      "expected_unknown": false,
+      "answer": "Female quota. Percentage unverified. Eligibility details unverified.\nDIU employee / first blood relatives. Percentage unverified. Eligibility details unverified.\nFirst blood relatives of alumni. Percentage unverified. Eligibility details unverified.\nSpouse of DIU alumni. Percentage unverified. Eligibility details unverified.\nPhysically challenged / specially able. Percentage unverified. Eligibility details unverified.\nTribal / ethnic group. Percentage unverified. Eligibility details unverified.\nSibling / spouse. Percentage unverified. Eligibility details unverified.\nSon or daughter of current students. Percentage unverified. Eligibility details unverified.\nGroup admission (3-5 students). Percentage unverified. Eligibility details unverified.\nFirst batch of a program. Percentage unverified. Eligibility details unverified.\nConfirm the current policy with DIU before applying."
+    },
+    {
+      "id": "waiver-6",
+      "category": "waivers",
+      "question": "What eligibility information is listed for the Alumni relative waiver?",
+      "missing_facts": [
+        "Alumni relative"
+      ],
+      "missing_sources": [
+        "scholarships_waivers.json:13"
+      ],
+      "expected_unknown": false,
+      "answer": "Female quota. Percentage unverified. Eligibility details unverified.\nDIU employee / first blood relatives. Percentage unverified. Eligibility details unverified.\nFirst blood relatives of alumni. Percentage unverified. Eligibility details unverified.\nSpouse of DIU alumni. Percentage unverified. Eligibility details unverified.\nPhysically challenged / specially able. Percentage unverified. Eligibility details unverified.\nTribal / ethnic group. Percentage unverified. Eligibility details unverified.\nSibling / spouse. Percentage unverified. Eligibility details unverified.\nSon or daughter of current students. Percentage unverified. Eligibility details unverified.\nGroup admission (3-5 students). Percentage unverified. Eligibility details unverified.\nFirst batch of a program. Percentage unverified. Eligibility details unverified.\nConfirm the current policy with DIU before applying."
+    },
+    {
+      "id": "waiver-7",
+      "category": "waivers",
+      "question": "What eligibility information is listed for the Alumni spouse waiver?",
+      "missing_facts": [
+        "Alumni spouse"
+      ],
+      "missing_sources": [
+        "scholarships_waivers.json:14"
+      ],
+      "expected_unknown": false,
+      "answer": "Female quota. Percentage unverified. Eligibility details unverified.\nDIU employee / first blood relatives. Percentage unverified. Eligibility details unverified.\nFirst blood relatives of alumni. Percentage unverified. Eligibility details unverified.\nSpouse of DIU alumni. Percentage unverified. Eligibility details unverified.\nPhysically challenged / specially able. Percentage unverified. Eligibility details unverified.\nTribal / ethnic group. Percentage unverified. Eligibility details unverified.\nSibling / spouse. Percentage unverified. Eligibility details unverified.\nSon or daughter of current students. Percentage unverified. Eligibility details unverified.\nGroup admission (3-5 students). Percentage unverified. Eligibility details unverified.\nFirst batch of a program. Percentage unverified. Eligibility details unverified.\nConfirm the current policy with DIU before applying."
+    },
+    {
+      "id": "waiver-8",
+      "category": "waivers",
+      "question": "What eligibility information is listed for the Concurrent sibling/spouse waiver?",
+      "missing_facts": [
+        "Concurrent sibling/spouse"
+      ],
+      "missing_sources": [
+        "scholarships_waivers.json:15"
+      ],
+      "expected_unknown": false,
+      "answer": "I don’t have verified information to answer that. Please confirm with DIU Admissions at admission@daffodilvarsity.edu.bd."
+    },
+    {
+      "id": "waiver-9",
+      "category": "waivers",
+      "question": "What eligibility information is listed for the Current student child waiver?",
+      "missing_facts": [
+        "Current student child"
+      ],
+      "missing_sources": [
+        "scholarships_waivers.json:16"
+      ],
+      "expected_unknown": false,
+      "answer": "I don’t have verified information to answer that. Please confirm with DIU Admissions at admission@daffodilvarsity.edu.bd."
+    },
+    {
+      "id": "waiver-10",
+      "category": "waivers",
+      "question": "What eligibility information is listed for the Ethnic community quota waiver?",
+      "missing_facts": [
+        "Ethnic community quota"
+      ],
+      "missing_sources": [
+        "scholarships_waivers.json:17"
+      ],
+      "expected_unknown": false,
+      "answer": "I don’t have verified information to answer that. Please confirm with DIU Admissions at admission@daffodilvarsity.edu.bd."
+    },
+    {
+      "id": "date-verified",
+      "category": "admission_dates",
+      "question": "Are the Spring 2027 admission dates verified for the current intake?",
+      "missing_facts": [
+        "Dec 22, 2026"
+      ],
+      "missing_sources": [
+        "diu_knowledge_base.json:34"
+      ],
+      "expected_unknown": false,
+      "answer": "I don’t have verified information to answer that. Please confirm with DIU Admissions at admission@daffodilvarsity.edu.bd."
+    }
+  ]
+}
