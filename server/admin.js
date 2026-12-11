@@ -1,17 +1,15 @@
-import { randomBytes, timingSafeEqual } from 'node:crypto'
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { Router } from 'express'
 import { ObjectId } from 'mongodb'
 import { adminPassword, adminUsername } from './config.js'
 import { normalizeFreshness } from './freshness.js'
 
-const sessions = new Map()
 const cookieName = 'diu_admin_session'
 const sessionDuration = 8 * 60 * 60 * 1000
 const loginAttempts = new Map()
 
 setInterval(() => {
   const now = Date.now()
-  for (const [token, expiresAt] of sessions) if (expiresAt <= now) sessions.delete(token)
   for (const [ip, attempt] of loginAttempts) if (attempt.resetAt <= now) loginAttempts.delete(ip)
 }, 60 * 60 * 1000).unref()
 
@@ -26,6 +24,23 @@ function secureCookie(request) {
 
 function setCookie(request, response, token) {
   response.set('Set-Cookie', `${cookieName}=${token}; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=${sessionDuration / 1000}${request.secure ? '; Secure' : ''}`)
+}
+
+function createSessionToken() {
+  const payload = `${Date.now() + sessionDuration}.${randomBytes(16).toString('base64url')}`
+  const signature = createHmac('sha256', adminPassword).update(payload).digest('base64url')
+  return `${payload}.${signature}`
+}
+
+function validSessionToken(token) {
+  if (!adminPassword || typeof token !== 'string') return false
+  const [expiryText, nonce, signature, ...extra] = token.split('.')
+  const expiresAt = Number(expiryText)
+  if (!expiryText || !nonce || !signature || extra.length || !Number.isSafeInteger(expiresAt) || expiresAt <= Date.now()) return false
+  const payload = `${expiryText}.${nonce}`
+  const expected = Buffer.from(createHmac('sha256', adminPassword).update(payload).digest('base64url'))
+  const supplied = Buffer.from(signature)
+  return expected.length === supplied.length && timingSafeEqual(expected, supplied)
 }
 
 function validPassword(candidate) {
@@ -44,9 +59,7 @@ function validUsername(candidate) {
 
 function requireAdmin(request, response, next) {
   const token = cookieValue(request)
-  const expiresAt = token && sessions.get(token)
-  if (expiresAt && expiresAt > Date.now()) return next()
-  if (token) sessions.delete(token)
+  if (validSessionToken(token)) return next()
   response.status(401).json({ error: 'Sign in to continue.' })
 }
 
@@ -89,10 +102,8 @@ export function createAdminRouter(database) {
   router.get('/session', (request, response) => {
     response.set('Cache-Control', 'no-store')
     const token = cookieValue(request)
-    const expiresAt = token && sessions.get(token)
     if (!adminPassword) return response.json({ enabled: false, authenticated: false })
-    if (expiresAt > Date.now()) return response.json({ enabled: true, authenticated: true })
-    if (token) sessions.delete(token)
+    if (validSessionToken(token)) return response.json({ enabled: true, authenticated: true })
     response.json({ enabled: true, authenticated: false })
   })
 
@@ -113,15 +124,11 @@ export function createAdminRouter(database) {
     attempt.count += 1
     if (!validUsername(request.body?.username) || !validPassword(request.body?.password)) return response.status(401).json({ error: 'The username or password is incorrect.' })
     loginAttempts.delete(ip)
-    const token = randomBytes(32).toString('base64url')
-    sessions.set(token, Date.now() + sessionDuration)
-    setCookie(request, response, token)
+    setCookie(request, response, createSessionToken())
     response.json({ authenticated: true })
   })
 
   router.post('/logout', requireAdmin, (request, response) => {
-    const token = cookieValue(request)
-    if (token) sessions.delete(token)
     response.set('Set-Cookie', secureCookie(request))
     response.json({ authenticated: false })
   })
