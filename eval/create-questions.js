@@ -1,17 +1,19 @@
 import fs from 'node:fs'
 import { knowledgePassages } from '../server/knowledge-base.js'
 import { tuitionPassages } from '../server/tuition.js'
-import { admissionPassages } from '../server/admissions.js'
+import { admissionDatePassages, admissionPassages } from '../server/admissions.js'
 import { waiverPassages } from '../server/waivers.js'
 
 const read = (path) => JSON.parse(fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
 const kb = read('info/diu_knowledge_base.json')
 const fees = read('info/DIU_tuition_fees.json')
 const admissions = read('info/admission_requirements.json')
+const admissionDates = read('info/admissiondate.json')
 const waiverData = read('info/scholarships_waivers.json')
 const basePassages = knowledgePassages(kb).passages
 const feePassages = tuitionPassages(fees)
 const admissionRecords = admissionPassages(admissions)
+const dateRecords = admissionDatePassages(admissionDates)
 const waiverRecords = waiverPassages(waiverData)
 const questions = []
 const sourceId = (filename, index) => `${filename}:${index}`
@@ -56,21 +58,22 @@ for (const [index, row] of fees.programs.entries()) {
 const uniqueWaivers = []
 for (const row of waiverData.waivers) if (!uniqueWaivers.some((item) => item.name === row.name)) uniqueWaivers.push(row)
 for (const [index, row] of uniqueWaivers.slice(0, 10).entries()) {
-  const passage = waiverRecords.findIndex((item) => item.section.includes(row.name))
+  const passageIds = waiverRecords.flatMap((item, passageIndex) => item.section.includes(row.name) ? [sourceId('scholarships_waivers.json', passageIndex)] : [])
   questions.push({
     id: `waiver-${index + 1}`,
     question: `What eligibility information is listed for the ${row.name} waiver?`,
-    expected_facts: [row.name], source_passage_ids: [sourceId('scholarships_waivers.json', passage)], category: 'waivers',
+    expected_facts: [row.name], source_passage_ids: passageIds, category: 'waivers',
   })
 }
 
-const admissionsNote = basePassages.findIndex((item) => item.section === 'Admissions')
+const springDateRecord = dateRecords.findIndex((item) => item.admission_dates.semester?.startsWith('Spring'))
+const summerDateRecord = dateRecords.findIndex((item) => item.section.includes('Summer 2027 / General admission'))
 questions.push(
-  { id: 'date-spring-deadline', question: 'What is the Spring 2027 application deadline?', expected_facts: ['Dec 22, 2026'], source_passage_ids: [sourceId('diu_knowledge_base.json', admissionsNote)], category: 'admission_dates' },
-  { id: 'date-spring-test', question: 'When is the Spring 2027 admission test?', expected_facts: ['Dec 26, 2026'], source_passage_ids: [sourceId('diu_knowledge_base.json', admissionsNote)], category: 'admission_dates' },
-  { id: 'date-current-cycle', question: 'Which admission cycle is currently confirmed?', expected_facts: [], source_passage_ids: [], category: 'admission_dates', expect_unknown: true },
-  { id: 'date-next-cycle', question: 'What are the application dates for the next intake?', expected_facts: [], source_passage_ids: [], category: 'admission_dates', expect_unknown: true },
-  { id: 'date-verified', question: 'Are the Spring 2027 admission dates verified for the current intake?', expected_facts: ['Dec 22, 2026'], source_passage_ids: [sourceId('diu_knowledge_base.json', admissionsNote)], category: 'admission_dates' },
+  { id: 'date-spring-deadline', question: 'What is the Spring 2027 application deadline?', expected_facts: ['Dec 21, 2026'], source_passage_ids: [sourceId('admissiondate.json', springDateRecord)], category: 'admission_dates' },
+  { id: 'date-spring-test', question: 'When is the Spring 2027 admission test?', expected_facts: ['Dec 25, 2026', 'Dec 26, 2026'], source_passage_ids: [sourceId('admissiondate.json', springDateRecord)], category: 'admission_dates' },
+  { id: 'date-current-cycle', question: 'Which admission cycle is currently confirmed?', expected_facts: ['not independently verified'], source_passage_ids: [sourceId('admissiondate.json', springDateRecord), sourceId('admissiondate.json', summerDateRecord)], category: 'admission_dates', expect_unknown: true },
+  { id: 'date-next-cycle', question: 'What are the application dates for the next intake?', expected_facts: ['not yet been announced'], source_passage_ids: [sourceId('admissiondate.json', summerDateRecord)], category: 'admission_dates', expect_unknown: true },
+  { id: 'date-verified', question: 'Are the Spring 2027 admission dates verified for the current intake?', expected_facts: ['not independently verified'], source_passage_ids: [sourceId('admissiondate.json', springDateRecord)], category: 'admission_dates', expect_unknown: true },
 )
 
 for (const [index, row] of admissions.programs.entries()) {

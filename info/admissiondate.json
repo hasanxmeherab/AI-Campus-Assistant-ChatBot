@@ -1,0 +1,147 @@
+{
+  "university": "Daffodil International University",
+  "source_url": "https://daffodilvarsity.edu.bd/",
+  "contact_page_url": "https://daffodilvarsity.edu.bd/article/contact",
+  "address": {
+    "campus": "Daffodil Smart City (DSC)",
+    "area": "Birulia",
+    "upazila_or_thana": "Savar",
+    "district_or_city": "Dhaka",
+    "postal_code": "1216",
+    "country": "Bangladesh",
+    "full_address": "Daffodil Smart City (DSC), Birulia, Savar, Dhaka-1216, Bangladesh"
+  },
+  "phones": {
+    "telephone": "+8809617901233",
+    "admission_helpline": "09617901212",
+    "international_admission_helpline": "+8809617901212",
+    "fax": "+8802224441835"
+  },
+  "emails": {
+    "admission": "admission@daffodilvarsity.edu.bd",
+    "international_admission": "int.admission@daffodilvarsity.edu.bd",
+    "general_info": "info@daffodilvarsity.edu.bd"
+  },
+  "websites": {
+    "primary": "https://daffodilvarsity.edu.bd/",
+    "alternate": "https://www.daffodil.university"
+  },
+  "social_media": {
+    "facebook": "https://www.facebook.com/daffodilvarsity.edu.bd"
+  },
+  "admissions": {
+    "spring_2027": {
+      "verified_at": null,
+      "valid_until": null,
+      "source_url": "https://daffodilvarsity.edu.bd/",
+      "semester": "Spring 2027 (Bi & Tri Semester)",
+      "status": "Active",
+      "last_date_to_apply": "2026-12-21",
+      "admission_test_dates": [
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "admission_test_schedule": [
+        {
+          "verified_at": null,
+          "valid_until": null,
+          "source_url": "https://daffodilvarsity.edu.bd/",
+          "faculty": "Faculty of Science and Information Technology",
+          "program_track": "Tri Semester",
+          "date": "2026-12-26",
+          "exam_time": "9:00 AM - 10:00 AM"
+        },
+        {
+          "verified_at": null,
+          "valid_until": null,
+          "source_url": "https://daffodilvarsity.edu.bd/",
+          "faculty": "Faculty of Humanities and Social Science",
+          "program_track": "Tri Semester",
+          "date": "2026-12-26",
+          "exam_time": "9:00 AM - 10:00 AM"
+        },
+        {
+          "verified_at": null,
+          "valid_until": null,
+          "source_url": "https://daffodilvarsity.edu.bd/",
+          "faculty": "Faculty of Agricultural Science",
+          "program_track": "Tri Semester",
+          "date": "2026-12-26",
+          "exam_time": "9:00 AM - 10:00 AM"
+        },
+        {
+          "verified_at": null,
+          "valid_until": null,
+          "source_url": "https://daffodilvarsity.edu.bd/",
+          "faculty": "Faculty of Health and Life Sciences",
+          "program_track": "Tri Semester",
+          "date": "2026-12-26",
+          "exam_time": "11:00 AM - 12:00 PM"
+        },
+        {
+          "verified_at": null,
+          "valid_until": null,
+          "source_url": "https://daffodilvarsity.edu.bd/",
+          "faculty": "Faculty of Business and Entrepreneurship",
+          "program_track": "Tri Semester",
+          "date": "2026-12-26",
+          "exam_time": "11:00 AM - 12:00 PM"
+        },
+        {
+          "verified_at": null,
+          "valid_until": null,
+          "source_url": "https://daffodilvarsity.edu.bd/",
+          "faculty": "Faculty of Humanities & Social Sciences",
+          "program_track": "Bi Semester",
+          "date": "2026-12-26",
+          "exam_time": "11:00 AM - 12:00 PM"
+        },
+        {
+          "verified_at": null,
+          "valid_until": null,
+          "source_url": "https://daffodilvarsity.edu.bd/",
+          "faculty": "Faculty of Engineering",
+          "program_track": "Bi Semester",
+          "date": "2026-12-26",
+          "exam_time": "11:00 AM - 12:00 PM"
+        },
+        {
+          "verified_at": null,
+          "valid_until": null,
+          "source_url": "https://daffodilvarsity.edu.bd/",
+          "faculty": "Faculty of Health and Life Sciences",
+          "program_track": "Bi Semester",
+          "date": "2026-12-26",
+          "exam_time": "2:30 PM - 3:30 PM"
+        },
+        {
+          "verified_at": null,
+          "valid_until": null,
+          "source_url": "https://daffodilvarsity.edu.bd/",
+          "faculty": "Faculty of Engineering",
+          "program_track": "Tri Semester",
+          "date": "2026-12-26",
+          "exam_time": "2:30 PM - 3:30 PM"
+        }
+      ]
+    },
+    "summer_2027": {
+      "general_admission": {
+        "verified_at": null,
+        "valid_until": null,
+        "source_url": "https://daffodilvarsity.edu.bd/",
+        "status": "Not yet announced",
+        "typical_application_window": "March - April"
+      },
+      "incoming_student_exchange": {
+        "verified_at": null,
+        "valid_until": null,
+        "source_url": "https://daffodilvarsity.edu.bd/",
+        "semester_period": "May - August",
+        "nomination_deadline": "2027-02-01",
+        "application_review_and_confirmation": "2027-03-15",
+        "tentative_class_start": "2027-05-10"
+      }
+    }
+  }
+}

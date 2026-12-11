@@ -144,6 +144,101 @@ function departmentListing(passages) {
   }
 }
 
+export function findAdmissionDateAnswer(passages, question) {
+  const query = normalizeQuestion(question)
+  const dateIntent = /\b(?:when|date|deadline|schedule|intake|cycle|apply by)\b/i.test(question)
+  if (!dateIntent) return null
+  const structured = passages.filter(({ admission_dates }) => admission_dates)
+  if (structured.length) {
+    const namedIntake = question.match(/\b(spring|summer)\s+2027\b/i)?.[0]
+    const verifySpecific = Boolean(namedIntake && /\b(?:verified|confirm|confirmed)\b/i.test(question))
+    const wantsUpcoming = !verifySpecific && (/\b(?:next|upcoming|current)\b/i.test(question) || query.includes('cycle') || (!namedIntake && query.includes('intake')))
+    if (wantsUpcoming) {
+      const spring = structured.find(({ admission_dates }) => admission_dates.semester?.startsWith('Spring'))
+      const summer = structured.find(({ section }) => /Summer 2027 \/ General admission/.test(section))
+      if (/\b(?:next|upcoming)\b/i.test(question) && summer) {
+        return { answer: 'Summer 2027 general admission dates have not yet been announced in the indexed data. Please confirm with DIU.', sources: [citePassage(summer)] }
+      }
+      const sources = [spring, summer].filter(Boolean).map((passage) => citePassage(passage))
+      if (spring && summer) return {
+        answer: 'The dataset lists Spring 2027 as active, but its dates are not independently verified. Summer 2027 general admission has not yet been announced.',
+        sources,
+      }
+    }
+    const selected = namedIntake
+      ? structured.find(({ admission_dates }) => admission_dates.semester?.toLowerCase().startsWith(namedIntake.toLowerCase().split(' ')[0]))
+      : structured.find(({ admission_dates }) => admission_dates.semester?.startsWith('Spring'))
+    if (selected) {
+      const info = selected.admission_dates
+      if (/\b(?:verified|confirm|confirmed)\b/i.test(question) && !info.verified_at) {
+        return { answer: `The listed ${info.semester} dates are not independently verified. Please confirm them on DIU’s official site.`, sources: [citePassage(selected)] }
+      }
+      const deadline = info.last_date_to_apply
+      const testDates = info.admission_test_dates || []
+      const asksDeadline = query.some((term) => ['deadline', 'apply', 'application'].includes(term))
+      const asksTest = query.some((term) => ['test', 'exam'].includes(term))
+      const formatDate = (value) => new Date(`${value}T00:00:00.000Z`).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+      if (asksDeadline && deadline) return { answer: `The dataset lists the ${info.semester} application deadline as ${formatDate(deadline)}. Please confirm the current deadline with DIU.`, sources: [citePassage(selected)] }
+      if (asksTest && testDates.length) return { answer: `The dataset lists ${info.semester} admission test dates as ${testDates.map(formatDate).join(' and ')}. Please confirm the current schedule with DIU.`, sources: [citePassage(selected)] }
+      if (deadline || testDates.length) return { answer: `The dataset lists ${info.semester} applications by ${deadline ? formatDate(deadline) : 'an unlisted date'} and admission tests on ${testDates.map(formatDate).join(' and ') || 'unlisted dates'}. Please confirm the current schedule with DIU.`, sources: [citePassage(selected)] }
+    }
+    const notAnnounced = structured.find(({ section }) => /General admission/.test(section))
+    if (notAnnounced) return { answer: 'Summer 2027 general admission has not yet been announced in the indexed data. Please confirm with DIU.', sources: [citePassage(notAnnounced)] }
+  }
+  const passage = passages.find(({ section }) => /^Admissions$/i.test(section) || /admission dates|admission deadlines/i.test(section))
+  if (!passage) return { answer: 'I don’t have a confirmed admission date for that intake. Please check DIU’s current admission notice.', sources: [] }
+  const namesKnownIntake = /spring\s+2027/i.test(question)
+  if (/\b(?:next|upcoming)\b/i.test(question) || query.includes('cycle') || (query.includes('intake') && !namesKnownIntake) || (/\bcurrent\b/i.test(question) && !namesKnownIntake)) {
+    return { answer: 'The indexed information does not confirm the current or next admission cycle. Please check DIU’s current admission notice.', sources: [citePassage(passage)] }
+  }
+
+  const dates = passage.text.match(/shows\s+(Spring\s+\d{4})\s+apply by\s+([^\s]+\s+\d{1,2},\s+\d{4})\s+and admission test\s+([^.;]+)(?:[.;]|$)/i)
+  if (!dates) return { answer: 'I don’t have a confirmed admission date for that intake. Please check DIU’s current admission notice.', sources: [citePassage(passage)] }
+  const [, intake, deadline, testDate] = dates
+  const asksDeadline = query.some((term) => ['deadline', 'apply', 'application'].includes(term))
+  const asksTest = query.some((term) => ['test', 'exam'].includes(term))
+  const answer = asksDeadline && !asksTest
+    ? `The indexed note lists the ${intake} application deadline as ${deadline}. Please confirm the current deadline on DIU’s admission notice.`
+    : asksTest && !asksDeadline
+      ? `The indexed note lists the ${intake} admission test as ${testDate}. Please confirm the current schedule on DIU’s admission notice.`
+      : `The indexed note lists ${intake} applications by ${deadline} and the admission test on ${testDate}. Please confirm the current dates on DIU’s admission notice.`
+  return { answer, sources: [citePassage(passage)] }
+}
+
+const waiverIntent = new Set(['waiver', 'scholarship', 'eligible', 'eligibility', 'qualify', 'qualification', 'award'])
+const genericWaiverTerms = new Set(['waiver', 'scholarship', 'eligible', 'eligibility', 'qualify', 'qualification', 'award', 'rule', 'requirement', 'information', 'listed', 'current', 'intake', 'program', 'student', 'applicant', 'get', 'need', 'what', 'who', 'am'])
+
+export function findWaiverAnswer(passages, question) {
+  const query = normalizeQuestion(question)
+  if (!query.some((term) => waiverIntent.has(term))) return null
+  const records = passages.filter(({ waiver }) => Array.isArray(waiver) && waiver.length)
+  if (!records.length) return null
+  const specificTerms = query.filter((term) => !genericWaiverTerms.has(term) && !/^\d+(?:\.\d+)?$/.test(term))
+  if (!specificTerms.length) return {
+    answer: 'Which waiver or scholarship are you asking about? Share the program and intake, plus the applicant category or grades relevant to the rule.',
+    sources: [],
+  }
+  const nameMatches = records.map((passage) => {
+    const names = new Set(passage.waiver.flatMap(({ name }) => terms(name)))
+    const matched = specificTerms.filter((term) => names.has(term))
+    return { passage, score: matched.length / specificTerms.length }
+  }).filter(({ score }) => score >= 0.75)
+  const ranked = (nameMatches.length ? nameMatches : records.map((passage) => {
+    const evidence = new Set(terms(`${passage.section}\n${passage.text}`))
+    const matched = specificTerms.filter((term) => evidence.has(term))
+    return { passage, score: matched.length / specificTerms.length }
+  }).filter(({ score }) => score >= 0.75)).sort((a, b) => b.score - a.score)
+  if (!ranked.length) return null
+  const best = ranked.filter(({ score }) => score === ranked[0].score)
+  if (best.length > 1) {
+    const names = [...new Set(best.flatMap(({ passage }) => passage.waiver.map(({ name }) => name)))].slice(0, 4)
+    if (names.length === 1) return { answer: best.map(({ passage }) => passage.text).join('\n\n'), sources: best.map(({ passage }) => citePassage(passage)) }
+    return { answer: `Which waiver do you mean: ${names.join(', ')}?`, sources: best.slice(0, 3).map(({ passage }) => citePassage(passage)) }
+  }
+  const { passage } = best[0]
+  return { answer: passage.text, sources: [citePassage(passage)] }
+}
+
 function admissionReply({ answer, passages }, notice) {
   return { answer, sources: passages.map((passage) => citePassage(passage)), notice }
 }
@@ -198,6 +293,14 @@ export async function answerQuestion(database, question, history = [], { disable
     if (selected) return admissionReply(selected)
   }
 
+  passages ??= await listPassages(database)
+  const dateAnswer = findAdmissionDateAnswer(passages, question)
+  if (dateAnswer) return dateAnswer
+  const waiverAnswer = findWaiverAnswer(passages, question)
+  if (waiverAnswer) return waiverAnswer
+  const directTuition = findProgramTuition(passages, originalQuery)
+  if (directTuition && (!history.length || directTuition.passages.length)) return { answer: directTuition.answer, sources: directTuition.passages.map((passage) => citePassage(passage)) }
+
   const signal = AbortSignal.timeout(35000)
   let searchQuestion = question
   const useAI = aiProviders.length > 0 && !disableGenerative
@@ -220,7 +323,6 @@ export async function answerQuestion(database, question, history = [], { disable
   let query = normalizeQuestion(searchQuestion)
   if (needsAdmissionProgram(query)) return { answer: askAdmissionProgram, sources: [] }
   let keywordQuery = query.join(' ')
-  passages ??= await listPassages(database)
   if (!passages.length) return notice
     ? { answer: replyUnavailable, sources: [] }
     : { answer: 'I don’t have verified information to answer that. Please confirm with DIU Admissions.', sources: [], unanswered: true }

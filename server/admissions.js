@@ -111,6 +111,42 @@ export function admissionPassages(data) {
   return [...programs, ...unverified, ...checklists]
 }
 
+export function admissionDatePassages(data) {
+  if (!data?.admissions || !sourceUrl(data.source_url)) throw new Error('Expected official admission date data and an HTTPS source URL.')
+  const source = data.source_url
+  const passages = []
+  const spring = data.admissions.spring_2027
+  if (spring) {
+    const schedule = Array.isArray(spring.admission_test_schedule) ? spring.admission_test_schedule : []
+    const text = [
+      `${spring.semester}: status ${spring.status}.`,
+      spring.last_date_to_apply ? `Last date to apply: ${spring.last_date_to_apply}.` : null,
+      Array.isArray(spring.admission_test_dates) && spring.admission_test_dates.length ? `Admission test dates: ${spring.admission_test_dates.join(', ')}.` : null,
+      ...schedule.map((item) => `${item.faculty}, ${item.program_track}: ${item.date}, ${item.exam_time}.`),
+    ].filter(Boolean).join('\n')
+    passages.push({ section: `Admission dates / ${spring.semester}`, text, ...normalizeFreshness(spring), admission_dates: { ...spring, admission_test_schedule: schedule }, urls: [source] })
+  }
+  const summer = data.admissions.summer_2027
+  if (summer?.general_admission) {
+    const general = summer.general_admission
+    passages.push({
+      section: 'Admission dates / Summer 2027 / General admission',
+      text: `Summer 2027 general admission status: ${general.status}.${general.typical_application_window ? ` Typical application window: ${general.typical_application_window}.` : ''}`,
+      ...normalizeFreshness(general), admission_dates: general, urls: [source],
+    })
+  }
+  if (summer?.incoming_student_exchange) {
+    const exchange = summer.incoming_student_exchange
+    const scheduleText = [exchange.nomination_deadline && `Nomination deadline: ${exchange.nomination_deadline}.`, exchange.application_review_and_confirmation && `Application review and confirmation: ${exchange.application_review_and_confirmation}.`, exchange.tentative_class_start && `Tentative class start: ${exchange.tentative_class_start}.`].filter(Boolean).join(' ')
+    passages.push({
+      section: 'Admission dates / Summer 2027 / Incoming student exchange',
+      text: `Summer 2027 incoming student exchange schedule. ${scheduleText}`,
+      ...normalizeFreshness(exchange), admission_dates: exchange, urls: [source],
+    })
+  }
+  return passages
+}
+
 export function findAdmissionAnswer(passages, query, originalEligibilityQuery) {
   const candidates = passages.filter(({ admission }) => admission)
   if (!candidates.length) return null

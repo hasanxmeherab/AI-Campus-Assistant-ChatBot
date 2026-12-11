@@ -769,7 +769,10 @@
       "Entry merit"
     ],
     "source_passage_ids": [
-      "scholarships_waivers.json:1"
+      "scholarships_waivers.json:1",
+      "scholarships_waivers.json:2",
+      "scholarships_waivers.json:3",
+      "scholarships_waivers.json:4"
     ],
     "category": "waivers"
   },
@@ -780,7 +783,8 @@
       "English medium merit"
     ],
     "source_passage_ids": [
-      "scholarships_waivers.json:5"
+      "scholarships_waivers.json:5",
+      "scholarships_waivers.json:6"
     ],
     "category": "waivers"
   },
@@ -791,7 +795,8 @@
       "Semester merit"
     ],
     "source_passage_ids": [
-      "scholarships_waivers.json:7"
+      "scholarships_waivers.json:7",
+      "scholarships_waivers.json:8"
     ],
     "category": "waivers"
   },
@@ -802,7 +807,9 @@
       "Female quota"
     ],
     "source_passage_ids": [
-      "scholarships_waivers.json:9"
+      "scholarships_waivers.json:9",
+      "scholarships_waivers.json:10",
+      "scholarships_waivers.json:11"
     ],
     "category": "waivers"
   },
@@ -876,10 +883,10 @@
     "id": "date-spring-deadline",
     "question": "What is the Spring 2027 application deadline?",
     "expected_facts": [
-      "Dec 22, 2026"
+      "Dec 21, 2026"
     ],
     "source_passage_ids": [
-      "diu_knowledge_base.json:34"
+      "admissiondate.json:0"
     ],
     "category": "admission_dates"
   },
@@ -887,26 +894,36 @@
     "id": "date-spring-test",
     "question": "When is the Spring 2027 admission test?",
     "expected_facts": [
+      "Dec 25, 2026",
       "Dec 26, 2026"
     ],
     "source_passage_ids": [
-      "diu_knowledge_base.json:34"
+      "admissiondate.json:0"
     ],
     "category": "admission_dates"
   },
   {
     "id": "date-current-cycle",
     "question": "Which admission cycle is currently confirmed?",
-    "expected_facts": [],
-    "source_passage_ids": [],
+    "expected_facts": [
+      "not independently verified"
+    ],
+    "source_passage_ids": [
+      "admissiondate.json:0",
+      "admissiondate.json:1"
+    ],
     "category": "admission_dates",
     "expect_unknown": true
   },
   {
     "id": "date-next-cycle",
     "question": "What are the application dates for the next intake?",
-    "expected_facts": [],
-    "source_passage_ids": [],
+    "expected_facts": [
+      "not yet been announced"
+    ],
+    "source_passage_ids": [
+      "admissiondate.json:1"
+    ],
     "category": "admission_dates",
     "expect_unknown": true
   },
@@ -914,12 +931,13 @@
     "id": "date-verified",
     "question": "Are the Spring 2027 admission dates verified for the current intake?",
     "expected_facts": [
-      "Dec 22, 2026"
+      "not independently verified"
     ],
     "source_passage_ids": [
-      "diu_knowledge_base.json:34"
+      "admissiondate.json:0"
     ],
-    "category": "admission_dates"
+    "category": "admission_dates",
+    "expect_unknown": true
   },
   {
     "id": "requirement-01",

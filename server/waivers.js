@@ -81,6 +81,7 @@ function prepareRecord(record, seen) {
   return {
     name, programs, intake, status: source.status, text: fields.join('\n'), url: source.official_policy_url,
     ...normalizeFreshness({ verified_at: record.verified_at ?? source.verified_at ?? source.date_checked ?? null, valid_until: record.valid_until ?? source.valid_until ?? null, source_url: record.source_url ?? source.source_url ?? source.official_policy_url }),
+    waiver: { id, name, programs, intake, status: source.status, applicant_category: rules.applicant_category, required_grades: rules.required_grades },
   }
 }
 
@@ -125,14 +126,14 @@ export function waiverPassages(data) {
     let urls = new Set()
     for (const record of group) {
       if (urls.size && text.length + record.text.length + 2 > passageLimit) {
-        passages.push({ section, text, urls: [...urls], verified_at, valid_until, source_url })
+        passages.push({ section, text, urls: [...urls], verified_at, valid_until, source_url, waiver: group.map((record) => record.waiver) })
         text = header
         urls = new Set()
       }
       text += `\n\n${record.text}`
       urls.add(record.url)
     }
-    passages.push({ section, text, urls: [...urls], verified_at, valid_until, source_url })
+    passages.push({ section, text, urls: [...urls], verified_at, valid_until, source_url, waiver: group.map((record) => record.waiver) })
   }
   return passages
 }
